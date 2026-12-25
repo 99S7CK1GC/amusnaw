@@ -1,0 +1,110 @@
+[
+  {
+    "id": "scholars-mate-defense",
+    "title": "Stop the Mate Threat",
+    "rating": 800,
+    "themes": ["defense", "opening"],
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+    "solution": ["g7g6"],
+    "prompt": "White threatens Qxf7#. Block the mate threat while attacking the queen."
+  },
+  {
+    "id": "back-rank-mate-1",
+    "title": "Back-Rank Mate",
+    "rating": 800,
+    "themes": ["backRankMate", "mateIn1"],
+    "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+    "solution": ["d1d8"],
+    "prompt": "Black's king is trapped behind its own pawns. Deliver checkmate in one."
+  },
+  {
+    "id": "ladder-mate-finish",
+    "title": "Ladder Mate",
+    "rating": 750,
+    "themes": ["endgame", "mateIn1"],
+    "fen": "4k3/R7/8/1R6/8/8/8/6K1 w - - 0 1",
+    "solution": ["b5b8"],
+    "prompt": "The a7 rook seals off the 7th rank. Finish the checkmate on the 8th rank."
+  },
+  {
+    "id": "kq-vs-k-mate",
+    "title": "Queen & King Mate",
+    "rating": 700,
+    "themes": ["endgame", "mateIn1"],
+    "fen": "k7/2K5/8/8/8/8/1Q6/8 w - - 0 1",
+    "solution": ["b2b7"],
+    "prompt": "Your king guards b7. Deliver checkmate in one."
+  },
+  {
+    "id": "kr-vs-k-mate",
+    "title": "Rook & King Mate",
+    "rating": 750,
+    "themes": ["endgame", "mateIn1"],
+    "fen": "3k4/8/3K4/8/8/8/8/R7 w - - 0 1",
+    "solution": ["a1a8"],
+    "prompt": "Kings stand in direct opposition. Deliver checkmate on the back rank."
+  },
+  {
+    "id": "arabian-mate-in-1",
+    "title": "Corner Mate",
+    "rating": 900,
+    "themes": ["mateIn1", "endgame"],
+    "fen": "7k/R7/5N2/8/8/8/8/6K1 w - - 0 1",
+    "solution": ["a7h7"],
+    "prompt": "The knight protects h7 and covers g8. Deliver checkmate."
+  },
+  {
+    "id": "smothered-mate-1",
+    "title": "Smothered Mate",
+    "rating": 950,
+    "themes": ["smotheredMate", "mateIn1"],
+    "fen": "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",
+    "solution": ["g5f7"],
+    "prompt": "Black's king is boxed in by its own rook and pawns. Deliver checkmate."
+  },
+  {
+    "id": "family-fork-c7",
+    "title": "Family Fork on c7",
+    "rating": 850,
+    "themes": ["fork", "tactics"],
+    "fen": "r3k3/pp3ppp/8/1N1q4/8/8/PPP2PPP/R3K2R w KQq - 0 1",
+    "solution": ["b5c7"],
+    "prompt": "Jump in with the knight to attack the king, queen, and rook at once."
+  },
+  {
+    "id": "royal-fork-e6",
+    "title": "Royal Fork on e6",
+    "rating": 900,
+    "themes": ["fork", "tactics"],
+    "fen": "5k2/8/8/2N5/3q4/8/8/4K3 w - - 0 1",
+    "solution": ["c5e6"],
+    "prompt": "Fork the Black king and queen with a single knight check."
+  },
+  {
+    "id": "pin-to-the-king",
+    "title": "Absolute Pin on the e-file",
+    "rating": 950,
+    "themes": ["pin", "tactics"],
+    "fen": "r3k2r/ppp2ppp/8/4n3/8/8/PPP2PPP/R2QR1K1 w kq - 0 1",
+    "solution": ["e1e5"],
+    "prompt": "The knight on e5 is undefended and pinned to the king. Capture it."
+  },
+  {
+    "id": "skewer-king-rook",
+    "title": "File Skewer",
+    "rating": 1000,
+    "themes": ["skewer", "endgame"],
+    "fen": "4k3/7r/8/8/K7/8/8/R7 b - - 0 1",
+    "solution": ["h7a7"],
+    "prompt": "Skewer the White king and rook along the a-file to win the rook."
+  },
+  {
+    "id": "mate-on-f7",
+    "title": "Queen & Bishop Battery",
+    "rating": 800,
+    "themes": ["mateIn1", "opening"],
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 2 3",
+    "solution": ["h5f7"],
+    "prompt": "The bishop on c4 supports the f7 square. Deliver checkmate."
+  }
+]

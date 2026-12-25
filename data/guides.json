@@ -1,0 +1,205 @@
+[
+  {
+    "id": "opening-principles",
+    "category": "opening",
+    "title": "The 4 Golden Opening Principles",
+    "level": "Beginner",
+    "summary": "Build a winning position from move 1 without memorizing 20 lines.",
+    "steps": [
+      {
+        "heading": "1. Claim the Center",
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "body": "Control e4, d4, e5, and d5 with pawns or pieces. A central pawn restricts your opponent's minor pieces and opens diagonals for your queen and bishop.",
+        "arrows": [["e4", "d5"], ["e4", "f5"]],
+        "highlight": ["d4", "e4", "d5", "e5"]
+      },
+      {
+        "heading": "2. Develop Knights Before Bishops",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+        "body": "Knights have one natural best square (f3/c3 or f6/c6), while bishops can choose between several diagonals once the pawn structure settles.",
+        "arrows": [["f3", "e5"], ["f3", "d4"]],
+        "highlight": ["f3", "c6"]
+      },
+      {
+        "heading": "3. Castle Early for King Safety",
+        "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+        "body": "Tuck your king behind pawns and bring the rook toward the center. Aim to castle within your first 6–8 moves before opening central files.",
+        "arrows": [["e1", "g1"], ["h1", "f1"]],
+        "highlight": ["g1", "f1"]
+      },
+      {
+        "heading": "4. Don't Move the Same Piece Twice",
+        "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4",
+        "body": "Every wasted tempo gives your opponent a free developing move. Finish developing minor pieces and connect your rooks before launching a premature attack.",
+        "arrows": [["c4", "f7"]],
+        "highlight": ["c4", "f3", "f7"]
+      }
+    ]
+  },
+  {
+    "id": "italian-game",
+    "category": "opening",
+    "title": "The Italian Game (Giuoco Piano)",
+    "level": "Beginner",
+    "summary": "Target f7 early, build a d3–c3 center, and learn the classic plans for both sides.",
+    "steps": [
+      {
+        "heading": "The Signature Setup",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+        "body": "After 1.e4 e5 2.Nf3 Nc6 3.Bc4, White aims directly at f7 — the weakest square in Black's camp, guarded only by the king.",
+        "arrows": [["c4", "f7"], ["f3", "e5"]],
+        "highlight": ["c4", "f7"]
+      },
+      {
+        "heading": "Slow Build with c3 & d3",
+        "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+        "body": "Instead of rushing d4, modern masters play c3 and d3 to keep the center flexible, give the bishop a retreat on c2, and maneuver the knight Nd2–f1–g3.",
+        "arrows": [["b1", "d2"], ["d2", "f1"]],
+        "highlight": ["c3", "d3"]
+      },
+      {
+        "heading": "Watch for the d4 Break",
+        "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQ1RK1 b - - 0 7",
+        "body": "Once castled and prepared with c3, White breaks with d4 hitting both the c5 bishop and the e5 pawn, opening lines against Black's center.",
+        "arrows": [["d4", "e5"], ["d4", "c5"]],
+        "highlight": ["d4"]
+      }
+    ]
+  },
+  {
+    "id": "london-system",
+    "category": "opening",
+    "title": "The London System",
+    "level": "Beginner",
+    "summary": "A rock-solid pyramid structure with simple piece development against almost anything.",
+    "steps": [
+      {
+        "heading": "The Bf4 + e3 Pyramid",
+        "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq - 0 3",
+        "body": "Bring the dark-squared bishop outside the pawn chain BEFORE playing e3. Your pawns on c3–d4–e3 create an iron triangle controlling e4 and e5.",
+        "arrows": [["f4", "c7"], ["f3", "e5"]],
+        "highlight": ["d4", "f4", "e3"]
+      },
+      {
+        "heading": "The e5 Outpost Plan",
+        "fen": "rnbq1rk1/ppp2ppp/4pn2/3p4/3P1B2/2PBPN2/PP1N1PPP/R2QK2R b KQ - 2 6",
+        "body": "Park a knight on e5 supported by f4 or the bishop. If Black plays ...Bd6, meet ...Bxf4 with exf4 — opening the e-file and cementing control of e5.",
+        "arrows": [["f3", "e5"], ["e5", "f7"]],
+        "highlight": ["e5", "d3"]
+      }
+    ]
+  },
+  {
+    "id": "middlegame-plans",
+    "category": "middlegame",
+    "title": "How to Find a Middlegame Plan",
+    "level": "Intermediate",
+    "summary": "Use CCT (Checks, Captures, Threats) and a 3-question checklist when no tactic appears.",
+    "steps": [
+      {
+        "heading": "1. Improve Your Worst Piece",
+        "fen": "r1bq1rk1/pp2bppp/2n1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 0 8",
+        "body": "Ask: which of my pieces is doing the least? Often a rook still on a1 or a knight stuck on the rim can swing to a central outpost or open file.",
+        "arrows": [["c1", "f4"], ["f1", "d1"]],
+        "highlight": ["c1", "a1"]
+      },
+      {
+        "heading": "2. Contest Open Files & Outposts",
+        "fen": "2r2rk1/pp3ppp/2n1p3/3p4/3P4/2N1P3/PP3PPP/R2R2K1 w - - 0 15",
+        "body": "Rooks belong on open or half-open files. A knight outpost — a square on the 4th–6th rank that no enemy pawn can kick — is worth almost a bishop.",
+        "arrows": [["a1", "c1"], ["d1", "c1"]],
+        "highlight": ["c1", "c5", "e5"]
+      },
+      {
+        "heading": "3. Create or Target Weaknesses",
+        "fen": "r4rk1/pp3ppp/4p3/2bp4/8/2PBPN2/PP3PPP/R4RK1 w - - 0 16",
+        "body": "Look for isolated pawns, backward pawns, doubled pawns, or weakened squares around the king (like missing f/g/h pawns). Fix them first, then pile up attackers.",
+        "arrows": [["b2", "b4"], ["c3", "c4"]],
+        "highlight": ["d5", "b4"]
+      }
+    ]
+  },
+  {
+    "id": "tactical-motifs",
+    "category": "middlegame",
+    "title": "Core Tactical Patterns",
+    "level": "Beginner",
+    "summary": "Recognize forks, pins, skewers, and discovered attacks instantly in your games.",
+    "steps": [
+      {
+        "heading": "The Knight Fork",
+        "fen": "r3k3/pp3ppp/8/1N1q4/8/8/PPP2PPP/R3K2R w KQq - 0 1",
+        "body": "Knights jump in an L-shape and cannot be blocked. Here Nc7+ attacks the king on e8, the queen on d5, and the rook on a8 simultaneously.",
+        "arrows": [["b5", "c7"], ["c7", "e8"], ["c7", "d5"], ["c7", "a8"]],
+        "highlight": ["c7", "e8", "d5", "a8"]
+      },
+      {
+        "heading": "The Absolute Pin",
+        "fen": "r3k2r/ppp2ppp/8/4n3/8/8/PPP2PPP/R2QR1K1 w kq - 0 1",
+        "body": "A piece pinned directly to the king cannot legally move. Pile up a second attacker (even a humble pawn!) on the pinned piece to win it cleanly.",
+        "arrows": [["e1", "e8"]],
+        "highlight": ["e1", "e8"]
+      },
+      {
+        "heading": "The Back-Rank Weakness",
+        "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+        "body": "When three pawns trap the king on the 8th rank with no escape square ('luft'), a single rook or queen check ends the game. Always ask if you need h3/g3 or h6/g6!",
+        "arrows": [["d1", "d8"], ["d8", "g8"]],
+        "highlight": ["d8", "g8"]
+      }
+    ]
+  },
+  {
+    "id": "endgame-opposition",
+    "category": "endgame",
+    "title": "King & Pawn: Opposition & Rule of the Square",
+    "level": "Beginner",
+    "summary": "Master the two endgame calculations that win or save hundreds of games.",
+    "steps": [
+      {
+        "heading": "Direct Opposition",
+        "fen": "4k3/8/4K3/4P3/8/8/8/8 b - - 0 1",
+        "body": "When two kings stand directly across from each other with one square between them, the side NOT to move has the opposition and forces the other king to step aside.",
+        "arrows": [["e6", "d7"], ["e6", "f7"]],
+        "highlight": ["e6", "e8", "e5"]
+      },
+      {
+        "heading": "Rule of the Square",
+        "fen": "8/8/8/P7/8/8/6k1/4K3 b - - 0 1",
+        "body": "Count how many squares the passed pawn needs to promote (a5→a8 = 3). Draw a 3×3 square horizontally toward the enemy king. If the king can step inside it on its move, it catches the pawn.",
+        "arrows": [["a5", "a8"], ["g2", "f3"]],
+        "highlight": ["a5", "a8", "d5", "d8"]
+      },
+      {
+        "heading": "King Must Lead the Pawn",
+        "fen": "8/8/4k3/8/4K3/4P3/8/8 w - - 0 1",
+        "body": "Keep your king IN FRONT of your pawn to seize key squares. Pushing the pawn too early often allows the defender to force a draw by stalemate.",
+        "arrows": [["e4", "d5"], ["e4", "f5"]],
+        "highlight": ["d5", "e5", "f5"]
+      }
+    ]
+  },
+  {
+    "id": "endgame-rook",
+    "category": "endgame",
+    "title": "Rook Endgames: Lucena & Philidor",
+    "level": "Intermediate",
+    "summary": "Rook endings are the most common endgames in chess. Learn the two positions every player needs.",
+    "steps": [
+      {
+        "heading": "The Philidor Draw (3rd Rank Defense)",
+        "fen": "4k3/8/8/4P3/8/R6r/4K3/8 b - - 0 1",
+        "body": "To draw down a pawn, keep your rook on the 6th rank (from White's view, 3rd from Black's) so the enemy king cannot step ahead of its pawn. When the pawn advances, drop your rook to the back rank and check from behind forever.",
+        "arrows": [["h3", "a3"]],
+        "highlight": ["h3", "e5"]
+      },
+      {
+        "heading": "The Lucena Win (Building a Bridge)",
+        "fen": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1",
+        "body": "When your pawn reaches the 7th rank and your king stands in front of it, push your rook to the 4th rank, then bring your king out. When checks start, block with your rook — 'building a bridge' — to guarantee promotion.",
+        "arrows": [["d1", "d4"], ["b8", "c7"]],
+        "highlight": ["d4", "b7", "b8"]
+      }
+    ]
+  }
+]
