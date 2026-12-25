@@ -1,0 +1,268 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to publish (e.g. v0.1.0)'
+        required: true
+        default: 'v0.1.0'
+
+permissions:
+  contents: read
+
+env:
+  STOCKFISH_TAG: sf_19
+  CARGO_TERM_COLOR: always
+
+jobs:
+  resolve-tag:
+    runs-on: ubuntu-24.04
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - id: meta
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "Resolved release tag: ${TAG}"
+
+  build-linux:
+    needs: resolve-tag
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            curl \
+            wget \
+            file \
+            libssl-dev \
+            libwebkit2gtk-4.1-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            libxdo-dev \
+            libfuse2 \
+            patchelf
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - name: Install dependencies and run unit tests
+        run: |
+          pnpm install --frozen-lockfile
+          npm test
+
+      - name: Download and stage Stockfish 19 (Linux x86_64)
+        run: |
+          mkdir -p /tmp/sf-linux src-tauri/binaries
+          curl -fsSL \
+            "https://github.com/official-stockfish/Stockfish/releases/download/${STOCKFISH_TAG}/stockfish-linux-x86-64-universal.tar.gz" \
+            -o /tmp/sf-linux.tar.gz
+          tar -xzf /tmp/sf-linux.tar.gz -C /tmp/sf-linux
+          SF_BIN="$(find /tmp/sf-linux -type f -name 'stockfish*' ! -name '*.tar*' ! -name '*.gz' ! -name '*.txt' ! -name '*.md' -printf '%s %p\n' | sort -nr | head -n 1 | cut -d' ' -f2-)"
+          test -n "$SF_BIN"
+          cp "$SF_BIN" src-tauri/binaries/amusnaw-stockfish-x86_64-unknown-linux-gnu
+          chmod +x src-tauri/binaries/amusnaw-stockfish-x86_64-unknown-linux-gnu
+          file src-tauri/binaries/amusnaw-stockfish-x86_64-unknown-linux-gnu
+          printf 'uci\nquit\n' | src-tauri/binaries/amusnaw-stockfish-x86_64-unknown-linux-gnu | grep -q 'uciok'
+
+      - name: Build Tauri Linux bundles (.deb and .AppImage)
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+        run: |
+          pnpm tauri build --config '{"bundle":{"active":true,"externalBin":["binaries/amusnaw-stockfish"],"targets":["deb","appimage"]}}'
+
+      - name: Collect and verify Linux release artifacts
+        env:
+          TAG: ${{ needs.resolve-tag.outputs.tag }}
+        run: |
+          mkdir -p release-assets
+          DEB_FILE="$(find src-tauri/target/release/bundle/deb -name '*.deb' | head -n 1)"
+          APPIMAGE_FILE="$(find src-tauri/target/release/bundle/appimage -name '*.AppImage' | head -n 1)"
+          test -n "$DEB_FILE"
+          test -n "$APPIMAGE_FILE"
+          echo "Inspecting .deb contents for bundled sidecar..."
+          dpkg -c "$DEB_FILE" | grep 'amusnaw-stockfish'
+          if dpkg -c "$DEB_FILE" | grep -qE '/usr/bin/stockfish$'; then
+            echo "ERROR: .deb must not ship /usr/bin/stockfish"
+            exit 1
+          fi
+          cp "$DEB_FILE" "release-assets/Amusnaw-${TAG}-linux-x86_64.deb"
+          cp "$APPIMAGE_FILE" "release-assets/Amusnaw-${TAG}-linux-x86_64.AppImage"
+          chmod +x "release-assets/Amusnaw-${TAG}-linux-x86_64.AppImage"
+          ls -lh release-assets/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-release
+          path: release-assets/*
+          if-no-files-found: error
+
+  build-android:
+    needs: resolve-tag
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+        with:
+          api-level: 36
+          packages: 'platforms;android-36 build-tools;36.0.0 ndk;27.2.12479018'
+
+      - name: Configure Android SDK and NDK env
+        run: |
+          NDK_PATH="${ANDROID_HOME}/ndk/27.2.12479018"
+          test -d "$NDK_PATH"
+          echo "ANDROID_SDK_ROOT=${ANDROID_HOME}" >> "$GITHUB_ENV"
+          echo "NDK_HOME=${NDK_PATH}" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=${NDK_PATH}" >> "$GITHUB_ENV"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+          key: android-aarch64
+
+      - name: Install frontend dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Download and stage Stockfish 19 (Android arm64-v8a)
+        run: |
+          mkdir -p /tmp/sf-android src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a
+          curl -fsSL \
+            "https://github.com/official-stockfish/Stockfish/releases/download/${STOCKFISH_TAG}/stockfish-android-arm64-universal.tar.gz" \
+            -o /tmp/sf-android.tar.gz
+          tar -xzf /tmp/sf-android.tar.gz -C /tmp/sf-android
+          SF_BIN="$(find /tmp/sf-android -type f -name 'stockfish*' ! -name '*.tar*' ! -name '*.gz' ! -name '*.txt' ! -name '*.md' -printf '%s %p\n' | sort -nr | head -n 1 | cut -d' ' -f2-)"
+          test -n "$SF_BIN"
+          cp "$SF_BIN" src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/libstockfish.so
+          chmod +x src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/libstockfish.so
+          file src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/libstockfish.so
+          file src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/libstockfish.so | grep -qi 'aarch64'
+
+      - name: Decode persistent Android release keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$ANDROID_KEYSTORE_PASSWORD" ] || [ -z "$ANDROID_KEY_ALIAS" ] || [ -z "$ANDROID_KEY_PASSWORD" ]; then
+            echo "ERROR: Missing one or more Android signing secrets."
+            exit 1
+          fi
+          KS_PATH="${RUNNER_TEMP}/amusnaw-release.jks"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$KS_PATH"
+          chmod 600 "$KS_PATH"
+          echo "ANDROID_KEYSTORE_PATH=${KS_PATH}" >> "$GITHUB_ENV"
+
+      - name: Build signed release APK (arm64-v8a)
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          pnpm tauri android build --apk --target aarch64 --ci
+
+      - name: Collect and verify signed APK
+        env:
+          TAG: ${{ needs.resolve-tag.outputs.tag }}
+        run: |
+          mkdir -p release-assets
+          APK_FILE="$(find src-tauri/gen/android/app/build/outputs/apk -type f -name '*release*.apk' ! -name '*unsigned*' | head -n 1)"
+          if [ -z "$APK_FILE" ]; then
+            echo "ERROR: No signed release APK found."
+            find src-tauri/gen/android/app/build/outputs/apk -type f || true
+            exit 1
+          fi
+          "${ANDROID_HOME}/build-tools/36.0.0/apksigner" verify --print-certs "$APK_FILE"
+          cp "$APK_FILE" "release-assets/Amusnaw-${TAG}-android-arm64.apk"
+          ls -lh release-assets/
+
+      - name: Clean up temporary keystore
+        if: always()
+        run: rm -f "${RUNNER_TEMP}/amusnaw-release.jks"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-release
+          path: release-assets/*
+          if-no-files-found: error
+
+  publish-release:
+    needs: [resolve-tag, build-linux, build-android]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA-256 checksums
+        run: |
+          cd release-assets
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          ls -lh
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        env:
+          TAG: ${{ needs.resolve-tag.outputs.tag }}
+        with:
+          tag_name: ${{ needs.resolve-tag.outputs.tag }}
+          name: Amusnaw ${{ needs.resolve-tag.outputs.tag }}
+          generate_release_notes: true
+          make_latest: 'true'
+          files: release-assets/*
+          body: |
+            Local-first native Rust + Tauri v2 chess coach powered by **Stockfish 19** (`${{ env.STOCKFISH_TAG }}`).
+
+            ### Downloads
+            - **Android (`arm64-v8a`):** `Amusnaw-${{ needs.resolve-tag.outputs.tag }}-android-arm64.apk` (signed with persistent release key, bundles Stockfish 19 NNUE)
+            - **Linux (`x86_64` AppImage):** `Amusnaw-${{ needs.resolve-tag.outputs.tag }}-linux-x86_64.AppImage` (bundles Stockfish 19 sidecar)
+            - **Linux (`x86_64` Debian/Ubuntu):** `Amusnaw-${{ needs.resolve-tag.outputs.tag }}-linux-x86_64.deb` (bundles Stockfish 19 sidecar as `amusnaw-stockfish`)
+            - **Checksums:** `SHA256SUMS.txt`
+
+            ### Links
+            - Website: https://99s7ck1gc.github.io/amusnaw/
+            - Verify checksums: `sha256sum -c SHA256SUMS.txt`

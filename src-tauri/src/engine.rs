@@ -220,7 +220,12 @@ pub fn resolve_stockfish_path(preferred: Option<&str>) -> Option<PathBuf> {
     }
     if let Ok(exe) = std::env::current_exe() {
         if let Some(dir) = exe.parent() {
-            for name in ["stockfish", "libstockfish.so", "stockfish-linux-x86-64-universal"] {
+            for name in [
+                "amusnaw-stockfish",
+                "stockfish",
+                "libstockfish.so",
+                "stockfish-linux-x86-64-universal",
+            ] {
                 let candidate = dir.join(name);
                 if candidate.is_file() {
                     return Some(candidate);

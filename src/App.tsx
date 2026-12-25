@@ -96,8 +96,8 @@ export default function App() {
   const [stockfishPath, setStockfishPath] = useState('');
   const [threads, setThreads] = useState(2);
   const [hashMb, setHashMb] = useState(128);
-  const [boardTheme, setBoardTheme] = useState<BoardTheme>('classic');
-  const [colorMode, setColorMode] = useState<ColorMode>('light');
+  const [boardTheme, setBoardTheme] = useState<BoardTheme>('slate');
+  const [colorMode, setColorMode] = useState<ColorMode>('dark');
   const [soundEnabled, setSoundEnabled] = useState(() => isSoundEnabled());
 
   // Play controls
@@ -197,7 +197,7 @@ export default function App() {
   const applyColorMode = useCallback((mode: ColorMode) => {
     document.documentElement.setAttribute('data-color-mode', mode);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', mode === 'dark' ? '#111215' : '#ffffff');
+    if (meta) meta.setAttribute('content', mode === 'dark' ? '#0d141f' : '#f8fbff');
   }, []);
 
   const applyBoardTheme = useCallback((theme: BoardTheme) => {

@@ -1,26 +1,35 @@
 /* ──────────────────────────────────────────────────────────────────────────
-   Amusnaw — Editorial Monochrome Native App Design System
-   Light default (#ffffff / #0e0e10) + Obsidian Dark toggle ([data-color-mode='dark'])
+   Amusnaw — Wameedh Sanctuary Design System
+   Dark default: Wameedh Sanctuary Night (#080c12 / #0d141f / #b7d4fa)
+   Light toggle: Wameedh Sanctuary Daylight (#eef3f9 / #0d141f / #1d4e89)
    Board themes (data-theme='classic' | 'wood' | 'slate' | 'sand' | 'olive')
    ────────────────────────────────────────────────────────────────────────── */
 
 :root {
   color-scheme: light;
 
-  /* App surfaces — crisp editorial monochrome */
-  --bg: #f4f4f5;
-  --bg-elev: #ffffff;
+  /* App surfaces — Wameedh Sanctuary Daylight */
+  --bg: #eef3f9;
+  --bg-elev: #f8fbff;
   --bg-card: #ffffff;
-  --bg-subtle: #ececef;
-  --bg-hover: #f0f0f2;
+  --bg-subtle: #e2eaf4;
+  --bg-hover: #d8e3f0;
 
   /* Ink & borders */
-  --ink: #0e0e10;
-  --ink-inv: #ffffff;
-  --text-muted: #52555e;
-  --text-faint: #71757f;
-  --border: #e1e2e6;
-  --border-strong: #c7c9d1;
+  --ink: #0d141f;
+  --ink-inv: #f8fbff;
+  --text-muted: #425369;
+  --text-faint: #5b6e87;
+  --border: rgba(19, 29, 46, 0.12);
+  --border-strong: rgba(19, 29, 46, 0.24);
+
+  /* Sanctuary accent — Sapphire (Daylight) */
+  --accent: #1d4e89;
+  --accent-hover: #153c6b;
+  --accent-dim: rgba(29, 78, 137, 0.10);
+  --accent-border: rgba(29, 78, 137, 0.34);
+  --on-accent: #f8fbff;
+  --wameedh-rail: linear-gradient(90deg, #1d4e89 0%, #059669 50%, #ea580c 100%);
 
   /* Restrained semantic chess marks */
   --brilliant: #0891b2;
@@ -55,49 +64,60 @@
   --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace;
 
-  /* Default board theme: classic monochrome */
-  --sq-light: #f4f4f5;
-  --sq-dark: #686c75;
-  --sq-last-light: #e5e0c8;
-  --sq-last-dark: #878263;
-  --sq-sel: rgba(14, 14, 16, 0.28);
-  --sq-coord-light: #3f424a;
-  --sq-coord-dark: #ffffff;
+  /* Default board theme: Wameedh Sanctuary Slate */
+  --sq-light: #d7e1ed;
+  --sq-dark: #4f647d;
+  --sq-last-light: #e9d9c8;
+  --sq-last-dark: #876c58;
+  --sq-sel: rgba(249, 115, 22, 0.36);
+  --sq-coord-light: #3b4c62;
+  --sq-coord-dark: #e5ecf5;
 
   /* Eval bar */
-  --eval-light: #ffffff;
-  --eval-dark: #18181b;
+  --eval-light: #eef3f9;
+  --eval-dark: #24344d;
 }
 
 [data-color-mode='dark'] {
   color-scheme: dark;
-  --bg: #09090b;
-  --bg-elev: #111215;
-  --bg-card: #141519;
-  --bg-subtle: #1e2026;
-  --bg-hover: #22242c;
 
-  --ink: #f4f4f5;
-  --ink-inv: #09090b;
-  --text-muted: #a1a1aa;
-  --text-faint: #7a7e88;
-  --border: #25272f;
-  --border-strong: #3a3d48;
+  /* App surfaces — Wameedh Sanctuary Night */
+  --bg: #080c12;
+  --bg-elev: #0d141f;
+  --bg-card: #131d2e;
+  --bg-subtle: #19263c;
+  --bg-hover: #1f2e47;
 
-  /* Dark-mode calibrated semantic marks for crisp readability */
+  /* Ink & borders */
+  --ink: #e5ecf5;
+  --ink-inv: #080c12;
+  --text-muted: #a7b5c7;
+  --text-faint: #8296ae;
+  --border: rgba(183, 212, 250, 0.14);
+  --border-strong: rgba(183, 212, 250, 0.25);
+
+  /* Sanctuary accent — Star Blue */
+  --accent: #b7d4fa;
+  --accent-hover: #d4e5fc;
+  --accent-dim: rgba(183, 212, 250, 0.12);
+  --accent-border: rgba(183, 212, 250, 0.36);
+  --on-accent: #080c12;
+  --wameedh-rail: linear-gradient(90deg, #85bded 0%, #34d399 50%, #f97316 100%);
+
+  /* Dark-mode calibrated semantic marks aligned with Wameedh Sanctuary */
   --brilliant: #22d3ee;
-  --great: #60a5fa;
-  --best: #4ade80;
+  --great: #85bded;
+  --best: #34d399;
   --excellent: #22c55e;
   --good: #a3e635;
   --book: #fbbf24;
   --inacc: #f59e0b;
-  --mistake: #fb923c;
+  --mistake: #f97316;
   --missed-win: #fb7185;
-  --blunder: #ef4444;
+  --blunder: #f87171;
 
-  --eval-light: #f4f4f5;
-  --eval-dark: #18181b;
+  --eval-light: #d7e1ed;
+  --eval-dark: #19263c;
 }
 
 /* Board themes (independent of light/dark UI mode) */
@@ -122,13 +142,13 @@
 }
 
 [data-theme='slate'] {
-  --sq-light: #e2e8f0;
-  --sq-dark: #64748b;
-  --sq-last-light: #cbd5e1;
-  --sq-last-dark: #475569;
-  --sq-sel: rgba(37, 99, 235, 0.34);
-  --sq-coord-light: #475569;
-  --sq-coord-dark: #f1f5f9;
+  --sq-light: #d7e1ed;
+  --sq-dark: #4f647d;
+  --sq-last-light: #e9d9c8;
+  --sq-last-dark: #876c58;
+  --sq-sel: rgba(249, 115, 22, 0.36);
+  --sq-coord-light: #3b4c62;
+  --sq-coord-dark: #e5ecf5;
 }
 
 [data-theme='sand'] {
@@ -239,6 +259,18 @@ textarea {
   overflow: hidden;
   background: var(--bg);
 }
+.app-shell::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: var(--wameedh-rail);
+  opacity: 0.94;
+  pointer-events: none;
+  z-index: 60;
+}
 
 /* Left Navigation Rail (Desktop) */
 .nav-rail {
@@ -270,8 +302,9 @@ textarea {
   height: 30px;
   display: grid;
   place-items: center;
-  background: var(--ink);
-  color: var(--ink-inv);
+  background: var(--bg-subtle);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
   border-radius: var(--radius-xs);
   flex: none;
 }
@@ -325,8 +358,9 @@ textarea {
 }
 
 .rail-tab.is-active {
-  background: var(--ink);
-  color: var(--ink-inv);
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-color: var(--accent-border);
 }
 
 .nav-rail__bottom {
@@ -360,16 +394,16 @@ textarea {
   flex: none;
 }
 .engine-dot.is-ready {
-  background: #16a34a;
+  background: var(--best);
 }
 .engine-dot.is-thinking {
-  background: #f59e0b;
+  background: var(--book);
 }
 .engine-dot.is-starting {
-  background: #71717a;
+  background: var(--text-faint);
 }
 .engine-dot.is-error {
-  background: #dc2626;
+  background: var(--blunder);
 }
 
 .rail-utils {
@@ -470,8 +504,8 @@ textarea {
   border-color: rgba(0, 0, 0, 0.3);
 }
 .player-strip__side-swatch.is-b {
-  background: #18181b;
-  border-color: rgba(0, 0, 0, 0.45);
+  background: #131d2e;
+  border-color: rgba(19, 29, 46, 0.45);
 }
 [data-color-mode='dark'] .player-strip__side-swatch.is-b {
   border-color: rgba(255, 255, 255, 0.52);
@@ -510,8 +544,8 @@ textarea {
   border-radius: 4px;
   font-size: 12px;
   font-weight: 700;
-  background: var(--ink);
-  color: var(--ink-inv);
+  background: var(--accent);
+  color: var(--on-accent);
   line-height: 1;
 }
 
@@ -601,10 +635,10 @@ textarea {
   bottom: 5px;
 }
 .eval-bar__label.is-white {
-  color: #0e0e10;
+  color: #0d141f;
 }
 .eval-bar__label.is-black {
-  color: #f4f4f5;
+  color: #e5ecf5;
 }
 
 /* ── 3-Layer Shake-Free Board ────────────────────────────────────────────── */
@@ -615,7 +649,7 @@ textarea {
   aspect-ratio: 1 / 1;
   border-radius: var(--radius-sm);
   overflow: hidden;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--border-strong);
   background: var(--sq-dark);
   touch-action: none;
   user-select: none;
@@ -1033,7 +1067,7 @@ textarea {
 [data-color-mode='dark'] .cls-pill.is-good,
 [data-color-mode='dark'] .cls-pill.is-book,
 [data-color-mode='dark'] .cls-pill.is-inaccuracy {
-  color: #09090b;
+  color: #080c12;
 }
 
 /* Quick analysis toolbar & collapsible headers */
@@ -1142,10 +1176,10 @@ textarea {
   border-radius: 99px;
   font-size: 12.5px;
   font-weight: 700;
-  background: var(--ink);
-  color: var(--ink-inv);
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  background: var(--bg-card);
+  color: var(--ink);
+  border: 1px solid var(--accent-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
   pointer-events: none;
   animation: toast-in 180ms var(--ease-out) both;
 }
@@ -1181,9 +1215,9 @@ textarea {
   color: var(--blunder);
 }
 .status-banner.is-accent {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--ink-inv);
+  border-color: var(--accent-border);
+  background: var(--accent-dim);
+  color: var(--accent);
 }
 
 /* ── Docked Side Panel (Desktop) ─────────────────────────────────────────── */
@@ -1259,7 +1293,7 @@ textarea {
   padding: 10px 11px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--ink);
+  border-left: 3px solid var(--accent);
   background: var(--bg-subtle);
 }
 .coach-card.is-brilliant { border-left-color: var(--brilliant); }
@@ -1333,8 +1367,8 @@ textarea {
   justify-content: center;
   font-size: 11px;
   font-weight: 800;
-  background: var(--ink);
-  color: var(--ink-inv);
+  background: var(--accent);
+  color: var(--on-accent);
   flex: none;
 }
 
@@ -1504,9 +1538,9 @@ button.pv-row:hover {
   border-color: rgba(185, 28, 28, 0.3);
 }
 .move-btn.is-active {
-  background: var(--ink);
-  color: var(--ink-inv);
-  border-color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 .move-btn:disabled {
   cursor: default;
@@ -1698,8 +1732,8 @@ button.pv-row:hover {
   border-color: var(--border-strong);
 }
 .critical-item.is-active {
-  border-color: var(--ink);
-  background: var(--bg-subtle);
+  border-color: var(--accent-border);
+  background: var(--accent-dim);
 }
 
 .critical-item__body {
@@ -1761,13 +1795,14 @@ button.pv-row:hover {
 }
 
 .btn--primary {
-  background: var(--ink);
-  color: var(--ink-inv);
-  border-color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 .btn--primary:hover:not(:disabled) {
-  opacity: 0.9;
-  background: var(--ink);
+  opacity: 1;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 .btn--primary:disabled {
   background: var(--bg-subtle);
@@ -1817,9 +1852,9 @@ button.pv-row:hover {
 }
 
 .badge--accent {
-  background: var(--ink);
-  color: var(--ink-inv);
-  border-color: var(--ink);
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-color: var(--accent-border);
 }
 
 .chip-row {
@@ -1846,9 +1881,9 @@ button.pv-row:hover {
   background: var(--bg-subtle);
 }
 .chip.is-active {
-  background: var(--ink);
-  color: var(--ink-inv);
-  border-color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 
 .input,
@@ -1866,8 +1901,8 @@ button.pv-row:hover {
 .input:focus,
 .textarea:focus,
 .select:focus {
-  border-color: var(--ink);
-  outline: 2px solid var(--ink);
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
 button:focus-visible,
@@ -1878,7 +1913,7 @@ button:focus-visible,
 .list-item:focus-visible,
 .tier-card:focus-visible,
 .theme-swatch:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 .textarea {
@@ -1890,7 +1925,7 @@ button:focus-visible,
 
 .range {
   width: 100%;
-  accent-color: var(--ink);
+  accent-color: var(--accent);
   cursor: pointer;
 }
 
@@ -1915,16 +1950,16 @@ button:focus-visible,
   width: 19px;
   height: 19px;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--text-muted);
   transition: transform var(--t-base) var(--ease-out), background-color var(--t-fast) var(--ease-out);
 }
 .toggle-switch[aria-checked='true'] {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: #4f86c6;
+  border-color: #7ab0eb;
 }
 .toggle-switch[aria-checked='true']::after {
   transform: translateX(18px);
-  background: var(--ink-inv);
+  background: #f4f8fd;
 }
 
 /* Numbered Academy / Library list items */
@@ -1947,9 +1982,9 @@ button:focus-visible,
   background: var(--bg-subtle);
 }
 .list-item.is-active {
-  background: var(--ink);
-  color: var(--ink-inv);
-  border-color: var(--ink);
+  background: var(--accent-dim);
+  color: var(--ink);
+  border-color: var(--accent-border);
 }
 
 .list-item__row {
@@ -1977,13 +2012,13 @@ button:focus-visible,
   color: var(--text-muted);
 }
 .list-item.is-active .list-item__meta {
-  color: var(--ink-inv);
-  opacity: 0.78;
+  color: var(--text-muted);
+  opacity: 0.92;
 }
 .list-item.is-active .badge {
-  background: rgba(255, 255, 255, 0.14);
-  color: var(--ink-inv);
-  border-color: rgba(255, 255, 255, 0.25);
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-color: var(--accent-border);
 }
 
 /* Progress bar (Puzzles real stats) */
@@ -1996,7 +2031,7 @@ button:focus-visible,
 }
 .progress-fill {
   height: 100%;
-  background: var(--ink);
+  background: var(--accent);
   border-radius: 99px;
   transition: width 240ms var(--ease-out);
 }
@@ -2006,7 +2041,7 @@ button:focus-visible,
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: rgba(9, 9, 11, 0.58);
+  background: rgba(5, 8, 14, 0.68);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2117,8 +2152,8 @@ button:focus-visible,
   transition: border-color var(--t-fast) var(--ease-out);
 }
 .theme-swatch.is-active {
-  border-color: var(--ink);
-  background: var(--bg-subtle);
+  border-color: var(--accent);
+  background: var(--accent-dim);
 }
 
 .mini-board {
@@ -2138,7 +2173,7 @@ button:focus-visible,
   color: var(--text-muted);
 }
 .theme-swatch.is-active .theme-swatch__label {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 /* ── Match Setup / AI Difficulty Tier Cards ──────────────────────────────── */
@@ -2164,8 +2199,8 @@ button:focus-visible,
   transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
 }
 .segmented__btn.is-active {
-  background: var(--ink);
-  color: var(--ink-inv);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .tier-list {
@@ -2192,9 +2227,9 @@ button:focus-visible,
   border-color: var(--border-strong);
 }
 .tier-card.is-active {
-  background: var(--ink);
-  color: var(--ink-inv);
-  border-color: var(--ink);
+  background: var(--accent-dim);
+  color: var(--ink);
+  border-color: var(--accent-border);
 }
 
 .tier-card__title {
@@ -2207,8 +2242,8 @@ button:focus-visible,
   color: var(--text-muted);
 }
 .tier-card.is-active .tier-card__sub {
-  color: var(--ink-inv);
-  opacity: 0.72;
+  color: var(--text-muted);
+  opacity: 0.92;
 }
 
 .tier-card__meter {
@@ -2224,13 +2259,13 @@ button:focus-visible,
   background: var(--border-strong);
 }
 .meter-block.is-on {
-  background: var(--ink);
+  background: var(--accent);
 }
 .tier-card.is-active .meter-block {
-  background: rgba(255, 255, 255, 0.25);
+  background: var(--border-strong);
 }
 .tier-card.is-active .meter-block.is-on {
-  background: var(--ink-inv);
+  background: var(--accent);
 }
 
 /* Mobile-only view switcher pills inside Guides/Review */
@@ -2245,10 +2280,10 @@ button:focus-visible,
   gap: 6px;
   height: 36px;
   padding: 0 11px;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--accent-border);
   border-radius: var(--radius-sm);
-  background: var(--bg-elev);
-  color: var(--ink);
+  background: var(--accent-dim);
+  color: var(--accent);
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
@@ -2323,8 +2358,8 @@ button:focus-visible,
     transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
   }
   .bottom-tab.is-active {
-    background: var(--ink);
-    color: var(--ink-inv);
+    background: var(--accent-dim);
+    color: var(--accent);
   }
 
   /* Locked Non-Scrolling Mobile Play Workspace */
@@ -2474,9 +2509,9 @@ button:focus-visible,
     cursor: pointer;
   }
   .mobile-subtab.is-active {
-    background: var(--ink);
-    color: var(--ink-inv);
-    border-color: var(--ink);
+    background: var(--accent-dim);
+    color: var(--accent);
+    border-color: var(--accent-border);
   }
 
   .workspace--guides .panel,

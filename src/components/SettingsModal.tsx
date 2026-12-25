@@ -28,7 +28,7 @@ interface SettingsModalProps {
 const BOARD_THEMES: { id: BoardTheme; label: string; light: string; dark: string }[] = [
   { id: 'classic', label: 'Classic', light: '#f4f4f5', dark: '#4b4e57' },
   { id: 'wood', label: 'Wood', light: '#f0d9b5', dark: '#b58863' },
-  { id: 'slate', label: 'Slate', light: '#e2e8f0', dark: '#64748b' },
+  { id: 'slate', label: 'Slate', light: '#d7e1ed', dark: '#4f647d' },
   { id: 'sand', label: 'Sand', light: '#f1e9da', dark: '#a68c6e' },
   { id: 'olive', label: 'Olive', light: '#ebecd0', dark: '#739552' },
 ];
@@ -109,7 +109,7 @@ export function SettingsModal({
           <div className="setting-row">
             <div>
               <div className="setting-row__title">Dark Mode</div>
-              <div className="setting-row__desc">Switch between crisp light and obsidian dark</div>
+              <div className="setting-row__desc">Wameedh Sanctuary Night (off = Daylight)</div>
             </div>
             <button
               type="button"

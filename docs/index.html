@@ -385,23 +385,23 @@
                   <span class="platform-pill mono">Android · arm64-v8a</span>
                   <h3 class="download-title">Amusnaw APK</h3>
                 </div>
-                <span class="version-chip mono">v0.1.0</span>
+                <span class="version-chip mono" data-release-tag>v0.1.0</span>
               </div>
               <p class="download-desc">
-                Includes Stockfish 19 compiled with ARMv8 NEON and embedded NNUE network inside
-                <code>jniLibs/arm64-v8a/libstockfish.so</code>. Responsive touch board and on-device
-                SQLite game storage.
+                Signed release APK including Stockfish 19 compiled with ARMv8 NEON and embedded
+                NNUE network inside <code>jniLibs/arm64-v8a/libstockfish.so</code>. Responsive touch
+                board and on-device SQLite game storage.
               </p>
               <dl class="req-list">
                 <div><dt>Requires</dt><dd>Android 10+ (API 29), 64-bit ARM</dd></div>
                 <div><dt>Network</dt><dd>Not required (100% offline)</dd></div>
-                <div><dt>Release status</dt><dd>[REPLACE: Attach signed APK on first GitHub Release]</dd></div>
+                <div><dt>Package</dt><dd data-asset-meta="apk">Signed APK · GitHub Releases</dd></div>
               </dl>
               <div class="download-actions">
-                <a class="btn btn-primary" href="https://github.com/99S7CK1GC/amusnaw/releases/latest" target="_blank" rel="noopener noreferrer">
-                  Download from GitHub Releases
+                <a class="btn btn-primary" data-asset-link="apk" href="https://github.com/99S7CK1GC/amusnaw/releases/latest/download/Amusnaw-v0.1.0-android-arm64.apk">
+                  Download APK
                 </a>
-                <button type="button" class="btn btn-secondary copy-btn" data-copy="adb install -r amusnaw-arm64-v8a.apk">
+                <button type="button" class="btn btn-secondary copy-btn" data-adb-copy data-copy="adb install -r Amusnaw-v0.1.0-android-arm64.apk">
                   Copy adb command
                 </button>
               </div>
@@ -413,26 +413,38 @@
                   <span class="platform-pill mono">Linux · x86_64</span>
                   <h3 class="download-title">Amusnaw Desktop</h3>
                 </div>
-                <span class="version-chip mono">v0.1.0</span>
+                <span class="version-chip mono" data-release-tag>v0.1.0</span>
               </div>
               <p class="download-desc">
-                Stripped native Rust + Tauri v2 release binary (~11 MB before Stockfish). Uses your
-                configured Stockfish path or auto-detects a local binary alongside the app.
+                Stripped native Rust + Tauri v2 desktop bundles with Stockfish 19 included as a
+                conflict-free sidecar (<code>amusnaw-stockfish</code>). Also honors any custom
+                Stockfish path set in Settings.
               </p>
               <dl class="req-list">
-                <div><dt>Requires</dt><dd>Linux x86_64, WebKitGTK 4.1, Stockfish 19</dd></div>
+                <div><dt>Requires</dt><dd>Linux x86_64, WebKitGTK 4.1</dd></div>
                 <div><dt>Network</dt><dd>Not required (optional local Ollama)</dd></div>
-                <div><dt>Release status</dt><dd>[REPLACE: Attach AppImage/.deb on first GitHub Release]</dd></div>
+                <div><dt>Packages</dt><dd data-asset-meta="linux">AppImage &amp; .deb · GitHub Releases</dd></div>
               </dl>
               <div class="download-actions">
-                <a class="btn btn-secondary" href="https://github.com/99S7CK1GC/amusnaw/releases/latest" target="_blank" rel="noopener noreferrer">
-                  View GitHub Releases
+                <a class="btn btn-primary" data-asset-link="appimage" href="https://github.com/99S7CK1GC/amusnaw/releases/latest/download/Amusnaw-v0.1.0-linux-x86_64.AppImage">
+                  Download AppImage
                 </a>
-                <a class="btn btn-tertiary" href="https://github.com/99S7CK1GC/amusnaw" target="_blank" rel="noopener noreferrer">
-                  Source repo
+                <a class="btn btn-secondary" data-asset-link="deb" href="https://github.com/99S7CK1GC/amusnaw/releases/latest/download/Amusnaw-v0.1.0-linux-x86_64.deb">
+                  Download .deb
                 </a>
               </div>
             </article>
+          </div>
+
+          <div class="release-bar" id="release-meta" aria-live="polite">
+            <span class="release-meta-text" data-release-summary>
+              Official builds are published automatically by GitHub Actions with SHA-256 verification.
+            </span>
+            <div class="release-meta-links">
+              <a data-asset-link="checksums" href="https://github.com/99S7CK1GC/amusnaw/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
+              <a href="https://github.com/99S7CK1GC/amusnaw/releases" target="_blank" rel="noopener noreferrer">All releases</a>
+              <a href="https://github.com/99S7CK1GC/amusnaw" target="_blank" rel="noopener noreferrer">Source repo</a>
+            </div>
           </div>
 
           <details class="build-details">

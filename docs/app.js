@@ -227,4 +227,78 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 1800);
     });
   });
+
+  // Progressive enhancement: hydrate latest GitHub Release links and sizes
+  hydrateLatestRelease();
 });
+
+function formatBytes(bytes) {
+  if (!Number.isFinite(bytes) || bytes <= 0) return '';
+  const mb = bytes / (1024 * 1024);
+  return mb >= 100 ? `${mb.toFixed(0)} MB` : `${mb.toFixed(1)} MB`;
+}
+
+async function hydrateLatestRelease() {
+  const apiUrl = 'https://api.github.com/repos/99S7CK1GC/amusnaw/releases/latest';
+  try {
+    const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } });
+    if (!res.ok) return;
+    const release = await res.json();
+    const assets = Array.isArray(release.assets) ? release.assets : [];
+    const tag = release.tag_name;
+    if (tag) {
+      document.querySelectorAll('[data-release-tag]').forEach((el) => {
+        el.textContent = tag;
+      });
+    }
+
+    const apk = assets.find((a) => a.name.endsWith('.apk'));
+    const appimage = assets.find((a) => a.name.endsWith('.AppImage'));
+    const deb = assets.find((a) => a.name.endsWith('.deb'));
+    const sums = assets.find((a) => a.name === 'SHA256SUMS.txt');
+
+    if (apk) {
+      const link = document.querySelector('[data-asset-link="apk"]');
+      if (link) link.href = apk.browser_download_url;
+      const meta = document.querySelector('[data-asset-meta="apk"]');
+      if (meta) meta.textContent = `${apk.name} (${formatBytes(apk.size)})`;
+      const adbBtn = document.querySelector('[data-adb-copy]');
+      if (adbBtn) adbBtn.dataset.copy = `adb install -r ${apk.name}`;
+    }
+    if (appimage) {
+      const link = document.querySelector('[data-asset-link="appimage"]');
+      if (link) link.href = appimage.browser_download_url;
+    }
+    if (deb) {
+      const link = document.querySelector('[data-asset-link="deb"]');
+      if (link) link.href = deb.browser_download_url;
+    }
+    if (appimage || deb) {
+      const meta = document.querySelector('[data-asset-meta="linux"]');
+      const parts = [];
+      if (appimage) parts.push(`AppImage (${formatBytes(appimage.size)})`);
+      if (deb) parts.push(`.deb (${formatBytes(deb.size)})`);
+      if (meta && parts.length) meta.textContent = parts.join(' · ');
+    }
+    if (sums) {
+      const link = document.querySelector('[data-asset-link="checksums"]');
+      if (link) link.href = sums.browser_download_url;
+    }
+
+    const summary = document.querySelector('[data-release-summary]');
+    if (summary && tag) {
+      const dateStr = release.published_at
+        ? new Date(release.published_at).toLocaleDateString(undefined, {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+          })
+        : '';
+      summary.textContent = dateStr
+        ? `Latest release ${tag} · published ${dateStr} · SHA-256 verified.`
+        : `Latest release ${tag} · SHA-256 verified.`;
+    }
+  } catch {
+    // Keep static release links intact when offline or rate-limited.
+  }
+}

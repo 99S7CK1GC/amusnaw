@@ -8,3 +8,4 @@ src-tauri/target/
 *.db-wal
 *.db-shm
 .playwright-cli/
+src-tauri/binaries/
