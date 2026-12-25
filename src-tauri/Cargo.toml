@@ -1,6 +1,6 @@
 [package]
 name = "amusnaw"
-version = "0.1.0"
+version = "0.1.1"
 description = "Amusnaw — Local-first native Rust + Tauri v2 chess coach powered by Stockfish 19"
 edition = "2021"
 license = "MIT"

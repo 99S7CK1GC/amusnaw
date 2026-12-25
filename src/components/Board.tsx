@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
+import { createPortal } from 'react-dom';
 import {
   boardIndexFromA8,
   computeBoardTransition,
@@ -514,18 +515,20 @@ export function Board({
         </div>
       )}
 
-      {drag?.moved && (
-        <div
-          className="piece-ghost"
-          style={{
-            width: drag.size * 1.02,
-            height: drag.size * 1.02,
-            transform: `translate3d(${drag.x}px, ${drag.y}px, 0) translate(-50%, -50%) scale(1.06)`,
-          }}
-        >
-          <PieceGlyph role={drag.piece.role} color={drag.piece.color} />
-        </div>
-      )}
+      {drag?.moved &&
+        createPortal(
+          <div
+            className="piece-ghost"
+            style={{
+              width: drag.size * 1.02,
+              height: drag.size * 1.02,
+              transform: `translate3d(${drag.x}px, ${drag.y}px, 0) translate(-50%, -50%) scale(1.06)`,
+            }}
+          >
+            <PieceGlyph role={drag.piece.role} color={drag.piece.color} />
+          </div>,
+          document.body,
+        )}
 
       {pendingPromo && (
         <div
