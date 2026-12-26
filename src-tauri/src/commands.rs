@@ -9,7 +9,9 @@ use crate::engine::{resolve_stockfish_path, EngineActor};
 use crate::guides::{GuideDoc, GuideLibrary, GuideSummary};
 use crate::ollama::{ask_ollama, check_status, OllamaStatus};
 use crate::puzzles::{Puzzle, PuzzleBank};
-use crate::store::{GameStore, PuzzleStats, SavedGame};
+use crate::store::{
+    GameStore, ImportSummary, LibraryGame, LibraryPage, LibraryQuery, PuzzleStats, SavedGame,
+};
 
 pub struct AppState {
     pub session: Mutex<GameSession>,
@@ -191,6 +193,15 @@ pub fn coach_explain_move(
 }
 
 #[tauri::command]
+pub fn fen_snapshot(fen: String, uci: Option<String>) -> Result<PositionSnapshot, String> {
+    let mut session = GameSession::from_fen(Some(&fen))?;
+    if let Some(mv) = uci.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
+        session.play_uci(mv)?;
+    }
+    Ok(session.snapshot())
+}
+
+#[tauri::command]
 pub fn guide_list(state: State<'_, AppState>) -> Vec<GuideSummary> {
     state.guides.summaries()
 }
@@ -262,6 +273,36 @@ pub fn pgn_export(
 #[tauri::command]
 pub fn pgn_import(raw: String) -> Result<Vec<PgnStudy>, String> {
     parse_pgn_studies(&raw)
+}
+
+#[tauri::command]
+pub fn library_query(
+    state: State<'_, AppState>,
+    query: LibraryQuery,
+) -> Result<LibraryPage, String> {
+    state.store.query_library(&query)
+}
+
+#[tauri::command]
+pub fn library_get_game(state: State<'_, AppState>, id: i64) -> Result<LibraryGame, String> {
+    state.store.get_library_game(id)
+}
+
+#[tauri::command]
+pub fn library_import_pgn(
+    state: State<'_, AppState>,
+    source: String,
+    raw_pgn: String,
+) -> Result<ImportSummary, String> {
+    state.store.bulk_import_pgn(&source, &raw_pgn)
+}
+
+#[tauri::command]
+pub fn library_delete_source(
+    state: State<'_, AppState>,
+    source: String,
+) -> Result<usize, String> {
+    state.store.delete_library_source(&source)
 }
 
 #[tauri::command]

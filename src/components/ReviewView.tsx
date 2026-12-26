@@ -8,11 +8,13 @@ import {
   ChevronsRight,
   Copy,
   Cpu,
+  Database,
   Eye,
   EyeOff,
   FileText,
   FlipVertical,
   Play,
+  Search,
   Sparkles,
   Square,
   Trash2,
@@ -30,6 +32,8 @@ import {
 import {
   api,
   type EngineInfoEvent,
+  type LibraryGameSummary,
+  type LibraryPage,
   type MoveExplanation,
   type OpeningInfo,
   type PgnStudy,
@@ -65,6 +69,23 @@ const PIECE_GLYPH_MAP: Record<string, string> = {
 };
 
 const STANDARD_FEN_PREFIX = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+const BUILTIN_SOURCE = '2025-tournaments';
+const PAGE_SIZE = 25;
+
+const ECO_CHIPS: { id: string; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'caro-kann', label: 'Caro-Kann' },
+  { id: 'queens-gambit', label: "Queen's Gambit" },
+  { id: 'sicilian', label: 'Sicilian' },
+  { id: 'e4-open', label: '1.e4 Open' },
+  { id: 'indian', label: 'Indian' },
+  { id: 'french', label: 'French' },
+  { id: 'other', label: 'Other' },
+];
+
+function formatSourceLabel(src: string): string {
+  return src === BUILTIN_SOURCE ? '2025 Tournaments' : src;
+}
 
 export function ReviewView({
   onLoadIntoPlay,
@@ -73,16 +94,29 @@ export function ReviewView({
   onToggleAnnotations,
 }: ReviewViewProps) {
   const [mobileTab, setMobileTab] = useState<'library' | 'board' | 'report'>('board');
+  const [leftTab, setLeftTab] = useState<'library' | 'saved' | 'import'>('library');
   const [rightTab, setRightTab] = useState<'report' | 'moves'>('report');
   const [pgnText, setPgnText] = useState('');
   const [studies, setStudies] = useState<PgnStudy[]>([]);
   const [savedGames, setSavedGames] = useState<SavedGame[]>([]);
   const [activeStudy, setActiveStudy] = useState<PgnStudy | null>(null);
+  const [activeLibraryId, setActiveLibraryId] = useState<number | null>(null);
   const [pos, setPos] = useState<PositionSnapshot | null>(null);
   const [cursor, setCursor] = useState(0);
   const [orientation, setOrientation] = useState<Orientation>('w');
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  // Indexed SQLite library state
+  const [libSearch, setLibSearch] = useState('');
+  const [libEco, setLibEco] = useState('all');
+  const [libResult, setLibResult] = useState('all');
+  const [libSource, setLibSource] = useState('all');
+  const [libPage, setLibPage] = useState(0);
+  const [libData, setLibData] = useState<LibraryPage | null>(null);
+  const [libLoading, setLibLoading] = useState(false);
+  const [importingFile, setImportingFile] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   // Per-ply real Stockfish review state (never fabricated)
   const [analysisByPly, setAnalysisByPly] = useState<Record<number, MoveExplanation>>({});
@@ -106,9 +140,44 @@ export function ReviewView({
     setSavedGames(list);
   };
 
+  const refreshLibrary = useCallback(
+    async (overrides?: {
+      search?: string;
+      eco?: string;
+      result?: string;
+      source?: string;
+      page?: number;
+    }) => {
+      setLibLoading(true);
+      try {
+        const res = await api.libraryQuery({
+          search: (overrides?.search ?? libSearch).trim() || null,
+          eco_group: overrides?.eco ?? libEco,
+          result: overrides?.result ?? libResult,
+          source: overrides?.source ?? libSource,
+          page: overrides?.page ?? libPage,
+          page_size: PAGE_SIZE,
+        });
+        setLibData(res);
+      } catch (e) {
+        setError(String(e));
+      } finally {
+        setLibLoading(false);
+      }
+    },
+    [libEco, libPage, libResult, libSearch, libSource],
+  );
+
   useEffect(() => {
     refreshSaved().catch(() => {});
   }, []);
+
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      refreshLibrary().catch(() => {});
+    }, libSearch ? 160 : 0);
+    return () => window.clearTimeout(t);
+  }, [libSearch, libEco, libResult, libSource, libPage, refreshLibrary]);
 
   useEffect(() => {
     return () => {
@@ -179,11 +248,74 @@ export function ReviewView({
 
   const handleOpenSaved = async (g: SavedGame) => {
     setError(null);
+    setActiveLibraryId(null);
     try {
       const parsed = await api.pgnImport(g.pgn);
       if (parsed[0]) await openStudy(parsed[0]);
     } catch (e) {
       setError(String(e));
+    }
+  };
+
+  const handleOpenLibraryGame = async (item: LibraryGameSummary) => {
+    setError(null);
+    setStatus(null);
+    try {
+      const full = await api.libraryGetGame(item.id);
+      const parsed = await api.pgnImport(full.pgn);
+      if (parsed[0]) {
+        setActiveLibraryId(item.id);
+        await openStudy(parsed[0]);
+      } else {
+        setError('Could not parse selected game PGN.');
+      }
+    } catch (e) {
+      setError(String(e));
+    }
+  };
+
+  const handleBulkFileImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setError(null);
+    setStatus(null);
+    setImportingFile(true);
+    try {
+      const raw = await file.text();
+      const sourceName = file.name.replace(/\.(pgn|txt)$/i, '').slice(0, 48) || 'imported-pgn';
+      const summary = await api.libraryImportPgn(sourceName, raw);
+      setStatus(
+        `Imported ${summary.imported} game${summary.imported === 1 ? '' : 's'} from "${file.name}"` +
+          (summary.skipped > 0 ? ` (${summary.skipped} skipped/duplicate)` : '') +
+          (summary.errors > 0 ? ` · ${summary.errors} unreadable` : '') +
+          '.',
+      );
+      setLibSource(sourceName);
+      setLibEco('all');
+      setLibResult('all');
+      setLibSearch('');
+      setLibPage(0);
+      setLeftTab('library');
+      await refreshLibrary({ source: sourceName, eco: 'all', result: 'all', search: '', page: 0 });
+    } catch (err) {
+      setError(String(err));
+    } finally {
+      setImportingFile(false);
+    }
+  };
+
+  const handleDeleteSource = async (src: string) => {
+    if (src === BUILTIN_SOURCE) return;
+    setError(null);
+    try {
+      const removed = await api.libraryDeleteSource(src);
+      setStatus(`Removed ${removed} games from "${src}".`);
+      setLibSource('all');
+      setLibPage(0);
+      await refreshLibrary({ source: 'all', page: 0 });
+    } catch (err) {
+      setError(String(err));
     }
   };
 
@@ -565,68 +697,277 @@ export function ReviewView({
         ))}
       </div>
 
-      {/* Left: Import & Saved Library */}
+      {/* Left: Tournament Library, Saved Games & Bulk PGN Import */}
       <aside className={`panel ${mobileTab !== 'library' ? 'is-mobile-hidden' : ''}`}>
-        <div className="card">
-          <div className="card__title">
-            <Upload size={13} />
-            Import PGN / Book Chapter
-          </div>
-          <textarea
-            className="textarea"
-            aria-label="PGN text to import"
-            placeholder={'[Event "Study"]\n1. e4 e5 {Open game} 2. Nf3 Nc6 ...'}
-            value={pgnText}
-            onChange={(e) => setPgnText(e.target.value)}
-          />
-          <button type="button" className="btn btn--primary" onClick={handleImport} disabled={!pgnText.trim()}>
-            <FileText size={13} /> Parse PGN Studies
+        <div className="seg-tabs" role="tablist" aria-label="Library tabs">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={leftTab === 'library'}
+            className={`seg-tab ${leftTab === 'library' ? 'is-active' : ''}`}
+            onClick={() => setLeftTab('library')}
+          >
+            Library
           </button>
-          {error && <div className="status-banner is-error">{error}</div>}
-          {status && <div className="status-banner is-success">{status}</div>}
+          <button
+            type="button"
+            role="tab"
+            aria-selected={leftTab === 'saved'}
+            className={`seg-tab ${leftTab === 'saved' ? 'is-active' : ''}`}
+            onClick={() => setLeftTab('saved')}
+          >
+            Saved ({savedGames.length})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={leftTab === 'import'}
+            className={`seg-tab ${leftTab === 'import' ? 'is-active' : ''}`}
+            onClick={() => setLeftTab('import')}
+          >
+            Import
+          </button>
         </div>
 
-        {studies.length > 0 && (
-          <div className="card">
-            <div className="card__title">Imported Chapters ({studies.length})</div>
-            {studies.map((s, idx) => (
-              <button
-                key={`${s.title}-${idx}`}
-                type="button"
-                className={`list-item ${activeStudy === s ? 'is-active' : ''}`}
-                onClick={() => openStudy(s)}
+        {error && <div className="status-banner is-error">{error}</div>}
+        {status && <div className="status-banner is-success">{status}</div>}
+
+        {leftTab === 'library' && (
+          <div className="card lib-card">
+            <div className="card__header">
+              <span className="card__title">
+                <Database size={13} /> Games Database
+              </span>
+              {libData && <span className="badge mono">{libData.total}</span>}
+            </div>
+
+            <div className="lib-search">
+              <Search size={13} className="lib-search__icon" aria-hidden="true" />
+              <input
+                type="search"
+                className="input lib-search__input"
+                aria-label="Search games library"
+                placeholder="Player, event, ECO, opening…"
+                value={libSearch}
+                onChange={(e) => {
+                  setLibSearch(e.target.value);
+                  setLibPage(0);
+                }}
+              />
+            </div>
+
+            <div className="chip-row">
+              {ECO_CHIPS.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  className={`chip ${libEco === c.id ? 'is-active' : ''}`}
+                  onClick={() => {
+                    setLibEco(c.id);
+                    setLibPage(0);
+                  }}
+                >
+                  {c.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="lib-filters">
+              <select
+                className="select"
+                aria-label="Filter by result"
+                value={libResult}
+                onChange={(e) => {
+                  setLibResult(e.target.value);
+                  setLibPage(0);
+                }}
               >
-                <span className="list-item__title">{s.title}</span>
-                <span className="list-item__meta">
-                  {s.eco && <span className="badge badge--accent mono">{s.eco}</span>}
-                  <span>{s.moves.length} plies</span>
+                <option value="all">All results</option>
+                <option value="1-0">White win (1-0)</option>
+                <option value="0-1">Black win (0-1)</option>
+                <option value="1/2-1/2">Draw (1/2)</option>
+              </select>
+
+              {libData && libData.sources.length > 0 && (
+                <div className="lib-source-row">
+                  <select
+                    className="select"
+                    aria-label="Filter by source"
+                    value={libSource}
+                    onChange={(e) => {
+                      setLibSource(e.target.value);
+                      setLibPage(0);
+                    }}
+                  >
+                    <option value="all">All sources</option>
+                    {libData.sources.map((s) => (
+                      <option key={s.source} value={s.source}>
+                        {formatSourceLabel(s.source)} ({s.count})
+                      </option>
+                    ))}
+                  </select>
+                  {libSource !== 'all' && libSource !== BUILTIN_SOURCE && (
+                    <button
+                      type="button"
+                      className="icon-btn"
+                      title="Delete imported source"
+                      aria-label={`Delete source ${libSource}`}
+                      onClick={() => handleDeleteSource(libSource)}
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div className="lib-list">
+              {libLoading && !libData ? (
+                <div className="muted">Loading games…</div>
+              ) : !libData || libData.items.length === 0 ? (
+                <div className="muted">No games match these filters.</div>
+              ) : (
+                libData.items.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`list-item ${activeLibraryId === item.id ? 'is-active' : ''}`}
+                    onClick={() => handleOpenLibraryGame(item)}
+                  >
+                    <span className="list-item__title lib-game-title">
+                      <span>{item.white}</span>
+                      <span className="muted"> vs </span>
+                      <span>{item.black}</span>
+                    </span>
+                    <span className="list-item__meta lib-game-meta">
+                      <span className="badge mono">{item.result}</span>
+                      {item.eco && <span className="badge badge--accent mono">{item.eco}</span>}
+                      {item.white_elo && item.black_elo && (
+                        <span className="mono">{item.white_elo}/{item.black_elo}</span>
+                      )}
+                      <span className="lib-game-event">{item.event}</span>
+                    </span>
+                  </button>
+                ))
+              )}
+            </div>
+
+            {libData && libData.total > PAGE_SIZE && (
+              <div className="lib-pager">
+                <button
+                  type="button"
+                  className="btn btn--sm"
+                  disabled={libPage === 0 || libLoading}
+                  onClick={() => setLibPage((p) => Math.max(0, p - 1))}
+                >
+                  <ChevronLeft size={13} /> Prev
+                </button>
+                <span className="muted mono" style={{ fontSize: 11.5 }}>
+                  {libPage * PAGE_SIZE + 1}–{Math.min((libPage + 1) * PAGE_SIZE, libData.total)} of {libData.total}
                 </span>
-              </button>
-            ))}
+                <button
+                  type="button"
+                  className="btn btn--sm"
+                  disabled={(libPage + 1) * PAGE_SIZE >= libData.total || libLoading}
+                  onClick={() => setLibPage((p) => p + 1)}
+                >
+                  Next <ChevronRight size={13} />
+                </button>
+              </div>
+            )}
           </div>
         )}
 
-        <div className="card">
-          <div className="card__title">Saved Games ({savedGames.length})</div>
-          {savedGames.length === 0 ? (
-            <div className="muted">No saved games yet. Play a game and hit Save.</div>
-          ) : (
-            savedGames.map((g) => (
-              <div key={g.id} className="row-between" style={{ gap: 6 }}>
-                <button type="button" className="list-item" style={{ flex: 1 }} onClick={() => handleOpenSaved(g)}>
-                  <span className="list-item__title">{g.title}</span>
-                  <span className="list-item__meta">
-                    <span>{g.result}</span>
-                    {g.eco && <span className="mono">{g.eco}</span>}
-                  </span>
-                </button>
-                <button type="button" className="icon-btn" aria-label="Delete saved game" onClick={() => handleDeleteSaved(g.id)}>
-                  <Trash2 size={14} />
-                </button>
+        {leftTab === 'saved' && (
+          <div className="card">
+            <div className="card__title">Saved Games ({savedGames.length})</div>
+            {savedGames.length === 0 ? (
+              <div className="muted">No saved games yet. Play a game and hit Save.</div>
+            ) : (
+              savedGames.map((g) => (
+                <div key={g.id} className="row-between" style={{ gap: 6 }}>
+                  <button type="button" className="list-item" style={{ flex: 1 }} onClick={() => handleOpenSaved(g)}>
+                    <span className="list-item__title">{g.title}</span>
+                    <span className="list-item__meta">
+                      <span>{g.result}</span>
+                      {g.eco && <span className="mono">{g.eco}</span>}
+                    </span>
+                  </button>
+                  <button type="button" className="icon-btn" aria-label="Delete saved game" onClick={() => handleDeleteSaved(g.id)}>
+                    <Trash2 size={14} />
+                  </button>
+                </div>
+              ))
+            )}
+          </div>
+        )}
+
+        {leftTab === 'import' && (
+          <>
+            <div className="card">
+              <div className="card__title">
+                <Database size={13} /> Bulk Import .pgn File
               </div>
-            ))
-          )}
-        </div>
+              <p className="muted" style={{ margin: 0, fontSize: 12 }}>
+                Import any multi-game PGN file (e.g. Lichess broadcasts, TWIC, or your own archive) into your local searchable SQLite library. Duplicates are skipped automatically.
+              </p>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".pgn,.txt"
+                style={{ display: 'none' }}
+                onChange={handleBulkFileImport}
+              />
+              <button
+                type="button"
+                className="btn btn--primary"
+                disabled={importingFile}
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <Upload size={13} /> {importingFile ? 'Importing…' : 'Choose .pgn File'}
+              </button>
+            </div>
+
+            <div className="card">
+              <div className="card__title">
+                <FileText size={13} /> Paste PGN / Book Chapter
+              </div>
+              <textarea
+                className="textarea"
+                aria-label="PGN text to import"
+                placeholder={'[Event "Study"]\n1. e4 e5 {Open game} 2. Nf3 Nc6 ...'}
+                value={pgnText}
+                onChange={(e) => setPgnText(e.target.value)}
+              />
+              <button type="button" className="btn" onClick={handleImport} disabled={!pgnText.trim()}>
+                <FileText size={13} /> Open Pasted PGN
+              </button>
+            </div>
+
+            {studies.length > 0 && (
+              <div className="card">
+                <div className="card__title">Pasted Chapters ({studies.length})</div>
+                {studies.map((s, idx) => (
+                  <button
+                    key={`${s.title}-${idx}`}
+                    type="button"
+                    className={`list-item ${activeStudy === s ? 'is-active' : ''}`}
+                    onClick={() => {
+                      setActiveLibraryId(null);
+                      openStudy(s);
+                    }}
+                  >
+                    <span className="list-item__title">{s.title}</span>
+                    <span className="list-item__meta">
+                      {s.eco && <span className="badge badge--accent mono">{s.eco}</span>}
+                      <span>{s.moves.length} plies</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </>
+        )}
       </aside>
 
       {/* Center: Study Board + EvalBar */}
@@ -712,10 +1053,10 @@ export function ReviewView({
           <div className="card" style={{ maxWidth: 420, textAlign: 'center', padding: 24 }}>
             <div style={{ fontWeight: 700, fontSize: 15 }}>Game Review & Analysis Report</div>
             <p className="muted" style={{ margin: 0 }}>
-              Open a saved game or paste any PGN to run full Stockfish move classification, accuracy scoring, critical moments, and evaluation graphs.
+              Browse 431 curated 2025 tournament games, import any bulk .pgn archive, or open a saved game to run Stockfish move classification, accuracy scoring, critical moments, and evaluation graphs.
             </p>
             <button type="button" className="btn btn--primary" onClick={() => setMobileTab('library')}>
-              Open Library
+              Browse Games Library
             </button>
           </div>
         )}

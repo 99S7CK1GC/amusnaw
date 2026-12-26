@@ -47,6 +47,11 @@ pub fn run() {
             #[cfg(not(target_os = "android"))]
             let store = GameStore::open_default();
 
+            let _ = store.seed_builtin_library(
+                store::BUILTIN_2025_SOURCE,
+                include_str!("../../data/tournaments_2025.pgn"),
+            );
+
             let state = AppState {
                 session: Mutex::new(GameSession::new_default()),
                 engine,
@@ -70,6 +75,7 @@ pub fn run() {
             commands::load_position_moves,
             commands::book_lookup,
             commands::coach_explain_move,
+            commands::fen_snapshot,
             commands::guide_list,
             commands::guide_get,
             commands::puzzle_pick,
@@ -79,6 +85,10 @@ pub fn run() {
             commands::game_delete,
             commands::pgn_export,
             commands::pgn_import,
+            commands::library_query,
+            commands::library_get_game,
+            commands::library_import_pgn,
+            commands::library_delete_source,
             commands::settings_set,
             commands::ollama_status,
             commands::ollama_ask,

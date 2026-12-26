@@ -112,6 +112,14 @@ export interface MoveExplanation {
   detail: string;
 }
 
+export interface GuideQuiz {
+  prompt: string;
+  solution: string;
+  hint: string;
+  explanation: string;
+  wrong_feedback?: string | null;
+}
+
 export interface GuideSummary {
   id: string;
   category: 'opening' | 'middlegame' | 'endgame';
@@ -119,6 +127,7 @@ export interface GuideSummary {
   level: string;
   summary: string;
   step_count: number;
+  quiz_count: number;
 }
 
 export interface GuideStep {
@@ -127,6 +136,7 @@ export interface GuideStep {
   body: string;
   arrows: [string, string][];
   highlight: string[];
+  quiz?: GuideQuiz | null;
 }
 
 export interface GuideDoc {
@@ -135,6 +145,7 @@ export interface GuideDoc {
   title: string;
   level: string;
   summary: string;
+  orientation?: 'w' | 'b' | null;
   steps: GuideStep[];
 }
 
@@ -162,6 +173,54 @@ export interface SavedGame {
   eco: string | null;
   pgn: string;
   created_at: string;
+}
+
+export interface LibraryGameSummary {
+  id: number;
+  source: string;
+  event: string;
+  year: number | null;
+  date: string | null;
+  white: string;
+  black: string;
+  white_elo: number | null;
+  black_elo: number | null;
+  result: string;
+  eco: string | null;
+  opening: string | null;
+  ply_count: number;
+}
+
+export interface LibraryGame extends LibraryGameSummary {
+  pgn: string;
+}
+
+export interface LibrarySourceCount {
+  source: string;
+  count: number;
+}
+
+export interface LibraryQuery {
+  search?: string | null;
+  eco_group?: string | null;
+  source?: string | null;
+  result?: string | null;
+  page: number;
+  page_size: number;
+}
+
+export interface LibraryPage {
+  items: LibraryGameSummary[];
+  total: number;
+  page: number;
+  page_size: number;
+  sources: LibrarySourceCount[];
+}
+
+export interface ImportSummary {
+  imported: number;
+  skipped: number;
+  errors: number;
 }
 
 export interface PgnStudyMove {
@@ -230,6 +289,8 @@ export const api = {
     mateAfterWhite?: number | null;
     inBook: boolean;
   }) => invoke<MoveExplanation>('coach_explain_move', params),
+  fenSnapshot: (fen: string, uci?: string) =>
+    invoke<PositionSnapshot>('fen_snapshot', { fen, uci }),
   guideList: () => invoke<GuideSummary[]>('guide_list'),
   guideGet: (id: string) => invoke<GuideDoc>('guide_get', { id }),
   puzzlePick: (theme: string | null, index: number) =>
@@ -249,6 +310,12 @@ export const api = {
   pgnExport: (white: string, black: string, event: string) =>
     invoke<string>('pgn_export', { white, black, event }),
   pgnImport: (raw: string) => invoke<PgnStudy[]>('pgn_import', { raw }),
+  libraryQuery: (query: LibraryQuery) => invoke<LibraryPage>('library_query', { query }),
+  libraryGetGame: (id: number) => invoke<LibraryGame>('library_get_game', { id }),
+  libraryImportPgn: (source: string, rawPgn: string) =>
+    invoke<ImportSummary>('library_import_pgn', { source, rawPgn }),
+  libraryDeleteSource: (source: string) =>
+    invoke<number>('library_delete_source', { source }),
   setSetting: (key: string, value: string) => invoke<void>('settings_set', { key, value }),
   ollamaStatus: () => invoke<OllamaStatus>('ollama_status'),
   ollamaAsk: (model: string, prompt: string) => invoke<string>('ollama_ask', { model, prompt }),

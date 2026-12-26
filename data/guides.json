@@ -201,5 +201,359 @@
         "highlight": ["d4", "b7", "b8"]
       }
     ]
+  },
+  {
+    "id": "caro-kann-advance",
+    "category": "opening",
+    "title": "Caro-Kann Advance: Master the ...c5 Break",
+    "level": "1100 → 1400",
+    "summary": "Fight White's space advantage with ...Bf5, the central ...c5 break, and airtight answers to the Tal and Bayonet attacks.",
+    "orientation": "b",
+    "steps": [
+      {
+        "heading": "1. Get the Light-Squared Bishop Out First",
+        "fen": "rn1qkbnr/pp2pppp/2p5/3pPb2/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 1 4",
+        "body": "After 1.e4 c6 2.d4 d5 3.e5, Black plays 3...Bf5 BEFORE 4...e6. That single move solves the main headache of the French Defense: your light-squared bishop sits happily outside the pawn chain while e6–c5 prepares to dismantle White's d4 anchor.",
+        "arrows": [["f5", "d3"], ["c6", "c5"]],
+        "highlight": ["f5", "e5", "d4"]
+      },
+      {
+        "heading": "2. Quiz: Strike the Center Against the Short Variation",
+        "fen": "rn1qkbnr/pp3ppp/2p1p3/3pPb2/3P4/5N2/PPP1BPPP/RNBQK2R b KQkq - 1 5",
+        "body": "White developed calmly with 4.Nf3 e6 5.Be2. At 1000–1100 many Caro-Kann players stay passive with ...Ne7 or ...Nd7 and let White castle and lock the position. Challenge d4 right now.",
+        "arrows": [],
+        "highlight": ["d4", "c5"],
+        "quiz": {
+          "prompt": "Find the signature central pawn break that attacks White's d4 pawn immediately.",
+          "solution": "c6c5",
+          "hint": "Use your c-pawn to undermine the base of White's pawn chain on d4.",
+          "explanation": "5...c5! is the heart of the Caro-Kann Advance. It puts immediate pressure on d4, frees c6 for your knight, and clears the diagonal for ...Qb6 hitting both b2 and d4.",
+          "wrong_feedback": "Passive development gives White a free hand on the kingside. Strike d4 immediately with the c-pawn."
+        }
+      },
+      {
+        "heading": "3. Don't Freeze Against the Tal Variation (4.h4)",
+        "fen": "rn1qkbnr/pp2pppp/2p5/3pPb2/3P3P/8/PPP2PP1/RNBQKBNR b KQkq - 0 4",
+        "body": "If White pushes 4.h4, the real threat isn't just kingside space — it's trapping your f5 bishop! If you blindly play 4...e6??, White replies 5.g4! winning your bishop after 5...Be4 6.f3 Bg6 7.h5.",
+        "arrows": [["g2", "g4"], ["h4", "h5"]],
+        "highlight": ["f5", "h4", "h5"],
+        "quiz": {
+          "prompt": "White threatens g4 and h5 to trap your bishop on f5. What is your cleanest defense?",
+          "solution": "h7h5",
+          "hint": "Give your bishop an escape path AND freeze White's h-pawn at the same time.",
+          "explanation": "4...h5! stops White from ever trapping your bishop on the g6–h7 squares and clamps down on g4. Stockfish actually prefers 4...h5! over 4...h6 because g4 stays firmly controlled.",
+          "wrong_feedback": "Watch out for g4 trapping the f5 bishop. Answer 4.h4 immediately with an h-pawn push that prevents h5."
+        }
+      },
+      {
+        "heading": "4. Meeting the Bayonet Attack (4.g4 Bg6 5.h4)",
+        "fen": "rn1qkbnr/pp2pppp/2p3b1/3pP3/3P2PP/8/PPP2P2/RNBQKBNR b KQkq - 0 5",
+        "body": "Here White goes all-in with 4.g4 Bg6 5.h4, threatening 6.h5 to win the bishop outright. Again, 5...h5! is the only move that keeps full equality — 5...h6?? lets White gain a massive attack with 6.h5 Bh7 and 7.e6! or 7.Bd3.",
+        "arrows": [["h7", "h5"], ["h4", "h5"]],
+        "highlight": ["h5", "g6", "g4"]
+      },
+      {
+        "heading": "5. Facing the Panov-Botvinnik Attack",
+        "fen": "rnbqkbnr/pp2pppp/8/3p4/2PP4/8/PP3PPP/RNBQKBNR b KQkq - 0 4",
+        "body": "After 3.exd5 cxd5 4.c4, White switches into an Isolated Queen's Pawn (IQP) battle. Don't panic — develop actively with 4...Nf6 5.Nc3 e6 or 4...g6. Your long-term target is the weak square directly in front of White's isolated d4 pawn (d5).",
+        "arrows": [["g8", "f6"], ["c4", "d5"]],
+        "highlight": ["d4", "d5", "c4"]
+      },
+      {
+        "heading": "6. Exchange Variation Structure",
+        "fen": "r1bqkb1r/pp2pppp/2n2n2/3p4/3P4/2PB4/PP3PPP/RNBQK1NR w KQkq - 1 6",
+        "body": "In the Exchange Caro-Kann (3.exd5 cxd5 4.Bd3), the position looks quiet — which is why 1100s relax too early. Plan the classic queenside minority attack: ...Nc6, ...Bg4 (or ...g6/...Bf5 to trade off White's strong d3 bishop), ...Qc7, ...e6, and ...Rb8–...b5–...b4.",
+        "arrows": [["c8", "f5"], ["a8", "b8"]],
+        "highlight": ["d3", "b5", "c4"]
+      }
+    ]
+  },
+  {
+    "id": "caro-kann-classical",
+    "category": "opening",
+    "title": "Caro-Kann Classical & Anti-Traps",
+    "level": "1100 → 1400",
+    "summary": "Survive the deadly Nd6# smothered mate trap, crush the Hillbilly Attack, and understand the Karpov/Tartakower setup.",
+    "orientation": "b",
+    "steps": [
+      {
+        "heading": "1. The Classical Blueprint (3.Nc3 dxe4 4.Nxe4 Bf5)",
+        "fen": "rn1qkbnr/pp2pppp/2p5/5b2/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+        "body": "After 1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4, White's main reply to 4...Bf5 is 5.Ng3 Bg6 6.h4 h6 7.Nf3 Nd7. Notice why Black plays ...h6 early: to tuck the bishop safely on h7 while developing harmoniously with ...e6, ...Ngf6, and ...Bd6 or ...Be7.",
+        "arrows": [["e4", "g3"], ["f5", "g6"]],
+        "highlight": ["g3", "g6", "h7"]
+      },
+      {
+        "heading": "2. Quiz: Dodge the Infamous 6.Nd6# Trap",
+        "fen": "r1bqkbnr/pp1npppp/2p5/8/3PN3/8/PPP1QPPP/R1B1KBNR b KQkq - 2 5",
+        "body": "In the Karpov/Modern line (4...Nd7 5.Qe2!), thousands of 1000–1300 players autopilot 5...Ngf6?? and get checkmated on move 6 by 6.Nd6#! The e7 pawn is pinned by White's queen on e2.",
+        "arrows": [],
+        "highlight": ["e2", "e7", "d6"],
+        "quiz": {
+          "prompt": "Find the safe, top-engine move that neutralizes the Nd6# mate threat.",
+          "solution": "d7f6",
+          "hint": "Move the knight that is ALREADY developed so the e-file stays under control — and don't block your king's d7 escape!",
+          "explanation": "5...Ndf6! clears the d7 square so 6.Nd6+? is refuted by 6...Qxd6 (your queen now guards d6 along the d-file). Compare that with 5...Ngf6?? which blocks nothing and walks straight into 6.Nd6#.",
+          "wrong_feedback": "Check if the e7 pawn is pinned by the queen on e2! Challenge White's e4 knight with your d7 knight."
+        }
+      },
+      {
+        "heading": "3. Don't Let the Hillbilly Attack Scare You",
+        "fen": "rnbqkbnr/pp2pppp/2p5/3p4/4P3/1B6/PPPP1PPP/RNBQK1NR b KQkq - 1 3",
+        "body": "Against 1.e4 c6 2.Bc4, always hit the center right away with 2...d5! White has to waste a move retreating to b3 (or trade on d5). From here just take on e4 with 3...dxe4 and develop cleanly — your d5 move stole the initiative.",
+        "arrows": [["d5", "e4"], ["c8", "f5"]],
+        "highlight": ["e4", "b3"]
+      },
+      {
+        "heading": "4. Quiz: Punish the Greedy 5.Qe5??",
+        "fen": "rnbqkbnr/pp2pp1p/2p3p1/4Q3/4p3/1B6/PPPP1PPP/RNB1K1NR b KQkq - 1 5",
+        "body": "White got greedy and swung the queen to e5 attacking your h8 rook — but forgot about your king's knight and central development. Stay calm and punish the premature queen raid.",
+        "arrows": [],
+        "highlight": ["e5", "h8", "f6"],
+        "quiz": {
+          "prompt": "Black is under attack on h8. Find the developing move that saves the rook and wins a massive advantage.",
+          "solution": "g8f6",
+          "hint": "Block the h8–e5 diagonal with a piece you needed to develop anyway!",
+          "explanation": "5...Nf6! blocks the queen's attack on h8, develops a piece with tempo, and leaves White's queen stranded on e5 while Black threatens ...Bg7 or ...Nbd7 kicking it repeatedly (+2.6 for Black).",
+          "wrong_feedback": "Don't push pawns in panic when you can block the diagonal with healthy piece development."
+        }
+      },
+      {
+        "heading": "5. Classical Main Line Plan",
+        "fen": "r2qkbnr/pp1nppp1/2p4p/7P/3P4/3Q1NN1/PPP2PP1/R1B1K2R b KQkq - 0 10",
+        "body": "Once White commits to h5 and Ng3, remember Black's golden rule: don't castle kingside into a ready-made pawn storm. Develop with ...e6, ...Ngf6, ...Qc7, and aim for ...c5! and queenside play — or keep your king safe in the center while trading queens.",
+        "arrows": [["c6", "c5"], ["e7", "e6"]],
+        "highlight": ["h5", "c5", "e6"]
+      }
+    ]
+  },
+  {
+    "id": "queens-gambit-declined",
+    "category": "opening",
+    "title": "Queen's Gambit: Center Control & Punishing Greed",
+    "level": "1100 → 1400",
+    "summary": "Build classical central harmony against the QGD, master the Carlsbad structure, and crush greedy ...b5 defenses against the QGA.",
+    "orientation": "w",
+    "steps": [
+      {
+        "heading": "1. Why the Queen's Gambit Isn't a True Sacrifice",
+        "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+        "body": "With 1.d4 d5 2.c4, White offers the flank c-pawn to deflect Black's central d5 pawn. If Black declines with 2...e6, White keeps maximum pressure with 3.Nc3 and 4.Nf3, preparing Bg5 to pin the f6 knight and attack the d5 anchor.",
+        "arrows": [["c4", "d5"], ["c1", "g5"]],
+        "highlight": ["d5", "c4", "d4"]
+      },
+      {
+        "heading": "2. The Carlsbad Structure & Minority Attack",
+        "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 w - - 9 11",
+        "body": "When White exchanges on d5 (cxd5 exd5), the classic Carlsbad structure appears. Your long-term plan is the Minority Attack: march your queenside pawns with Rab1, b4, and eventually b5 to create a permanent weak pawn on c6 or d5 for Black.",
+        "arrows": [["a1", "b1"], ["b2", "b4"]],
+        "highlight": ["c6", "d5", "b4"]
+      },
+      {
+        "heading": "3. Meeting Lasker's Defense (...Ne4)",
+        "fen": "rnb2rk1/ppp1qpp1/4p2p/3p4/2PPn3/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 9",
+        "body": "Solid QGD players relieve the pressure with ...h6 and ...Ne4. Don't panic — trade off active pieces calmly with Rc1, Bd3, or cxd5, keeping your space advantage and smooth development. Every exchange into a QGD endgame without Black's good bishop favors your structure.",
+        "arrows": [["f1", "d3"], ["c4", "d5"]],
+        "highlight": ["e4", "d5"]
+      },
+      {
+        "heading": "4. Quiz: Punish Black's Greedy 3...b5 in the QGA",
+        "fen": "rnbqkbnr/p1p1pppp/8/1p6/2pP4/4P3/PP3PPP/RNBQKBNR w KQkq - 0 4",
+        "body": "After 1.d4 d5 2.c4 dxc4 3.e3, beginners constantly try to hold onto the extra pawn with 3...b5??. That leaves the a8–h1 diagonal dangerously exposed right behind b5.",
+        "arrows": [],
+        "highlight": ["b5", "a4", "a8"],
+        "quiz": {
+          "prompt": "Find White's sharpest move that attacks the b5 pawn and sets a devastating trap on the a8–h1 diagonal.",
+          "solution": "a2a4",
+          "hint": "Challenge the b5 pawn immediately with your a-pawn before Black plays ...a6 or ...c6.",
+          "explanation": "4.a4! rips open the queenside. If Black defends with 4...c6 5.axb5 cxb5??, White unleashes 6.Qf3! winning a rook or a full piece. Even 4...a6 5.axb5 leaves the a-pawn pinned to the a8 rook!",
+          "wrong_feedback": "Black is trying to cling to the c4 pawn with ...b5. Strike the base of the pawn chain immediately with the a-pawn."
+        }
+      },
+      {
+        "heading": "5. Quiz: Close the Trap with 6.Qf3!",
+        "fen": "rnbqkbnr/p3pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 6",
+        "body": "Black fell for it! After 4.a4 c6 5.axb5 cxb5??, the a8 rook sits completely undefended on the long light-square diagonal.",
+        "arrows": [],
+        "highlight": ["a8", "f3"],
+        "quiz": {
+          "prompt": "Black recaptured 5...cxb5??. Find the queen move that wins material on the spot.",
+          "solution": "d1f3",
+          "hint": "Swing your queen to the long h1–a8 diagonal aiming straight at the rook on a8.",
+          "explanation": "6.Qf3! attacks the undefended a8 rook directly. Black must give up a knight (6...Nc6 7.Qxc6+ Bd7) or a pawn and bishop to avoid losing the rook cleanly (+5.3 for White).",
+          "wrong_feedback": "Look down the h1–a8 diagonal — Black's rook on a8 is completely exposed!"
+        }
+      }
+    ]
+  },
+  {
+    "id": "queens-gambit-slav-qga",
+    "category": "opening",
+    "title": "Queen's Gambit vs Slav & Tactical Traps",
+    "level": "1100 → 1400",
+    "summary": "Punish premature ...Bf5 moves in the Slav with Qb3, clamp down with a4, and avoid the Albin Countergambit Lasker Trap.",
+    "orientation": "w",
+    "steps": [
+      {
+        "heading": "1. Understanding the Slav (2...c6)",
+        "fen": "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+        "body": "Black supports d5 with 2...c6 instead of 2...e6 so the light-squared bishop isn't locked in. Develop smoothly with 3.Nf3 Nf6 4.Nc3 — and watch closely if Black rushes ...Bf5 or ...dxc4.",
+        "arrows": [["g1", "f3"], ["b1", "c3"]],
+        "highlight": ["c6", "d5"]
+      },
+      {
+        "heading": "2. Quiz: Punish Early ...Bf5 With a Double Attack",
+        "fen": "rn1qkb1r/pp2pppp/5n2/3p1b2/3P4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 6",
+        "body": "Black brought the bishop out to f5 too early after cxd5 cxd5, leaving the b7 pawn completely unguarded while d5 still needs attention.",
+        "arrows": [],
+        "highlight": ["b7", "d5", "b3"],
+        "quiz": {
+          "prompt": "Find White's classic Slav punishing move that hits both b7 and d5 simultaneously.",
+          "solution": "d1b3",
+          "hint": "Activate your queen along the b-file/a2–g8 diagonal to create a double pawn threat.",
+          "explanation": "6.Qb3! immediately hits the undefended b7 pawn AND puts pressure on d5. Black is forced into awkward concessions like 6...Qb6 or 6...Bc8 (losing two tempi!).",
+          "wrong_feedback": "Black's light-squared bishop abandoned b7 too early. Look for a queen move hitting two pawns at once."
+        }
+      },
+      {
+        "heading": "3. Stopping ...b5 Against ...dxc4",
+        "fen": "rn1qkb1r/pp2pppp/2p2n2/5b2/P1pP4/2N2N2/1P2PPPP/R1BQKB1R w KQkq - 1 6",
+        "body": "When Black takes 4...dxc4 in the Slav, play 5.a4! right away. Stopping ...b5 permanently guarantees you will win the c4 pawn back with e3/e4 and Bxc4 while owning the full center.",
+        "arrows": [["e2", "e4"], ["f1", "c4"]],
+        "highlight": ["a4", "b5", "c4"]
+      },
+      {
+        "heading": "4. Quiz: Finish the QGA Diagonal Trap",
+        "fen": "r1bqkbnr/p3pppp/2n5/1p6/2pP4/4PQ2/1P3PPP/RNB1KBNR w KQkq - 2 7",
+        "body": "After 6.Qf3, Black tried to block the diagonal with 6...Nc6? — forgetting the knight is undefended AND the bishop on c8 is behind it.",
+        "arrows": [],
+        "highlight": ["c6", "a8", "c8"],
+        "quiz": {
+          "prompt": "Grab the material cleanly with check!",
+          "solution": "f3c6",
+          "hint": "Take the undefended knight with check — and attack the a8 rook at the same time.",
+          "explanation": "7.Qxc6+! forks the king on e8 and the rook on a8. Even after 7...Bd7, White comes out a clean piece ahead with a crushing attack.",
+          "wrong_feedback": "Look closely at the c6 knight — nothing defends it against your queen!"
+        }
+      },
+      {
+        "heading": "5. Respect the Albin Countergambit (Lasker Trap)",
+        "fen": "rnbqkbnr/ppp2ppp/8/4P3/2Pp4/8/PP2PPPP/RNBQKBNR w KQkq - 0 4",
+        "body": "Against 1.d4 d5 2.c4 e5?! 3.dxe5 d4, NEVER play 4.e3?? Bb4+ 5.Bd2 dxe3! 6.Bxb4?? exf2+ 7.Ke2 fxg1=N+! — the famous Lasker Trap promotes with check and wins your queen! Instead meet 3...d4 with the rock-solid 4.Nf3 Nc6 5.a3 or 5.g3.",
+        "arrows": [["g1", "f3"], ["d4", "e3"]],
+        "highlight": ["d4", "e5", "e3"]
+      }
+    ]
+  },
+  {
+    "id": "break-1400-checklist",
+    "category": "middlegame",
+    "title": "Breaking 1400: Tactics & Blunder Check",
+    "level": "1100 → 1400",
+    "summary": "Eliminate one-move blunders with the 3-step CCT habit and learn the forcing motifs (Legal's Trap, deflection, back-rank mates) that decide 1100–1400 games.",
+    "orientation": "w",
+    "steps": [
+      {
+        "heading": "1. The Real Difference Between 1100 and 1400",
+        "fen": "r1bq1rk1/pp2bppp/2n1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 0 8",
+        "body": "Most games between 1000 and 1400 are NOT decided by grandmaster strategy — they are decided by hanging a piece, missing a two-move fork/back-rank tactic, or grabbing a poisoned pawn. Before every single move, run one habit: Check your opponent's Checks, Captures, and Threats (CCT), then check yours.",
+        "arrows": [["c4", "d5"], ["c1", "f4"]],
+        "highlight": ["d5", "e5"]
+      },
+      {
+        "heading": "2. Quiz: Spot Legal's Trap Motif",
+        "fen": "rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
+        "body": "Black pinned your f3 knight to the queen with ...Bg4, thinking it couldn't move. Check the forcing captures on the board — the e5 pawn looks tempting, and f7 is only defended by the king.",
+        "arrows": [],
+        "highlight": ["f3", "e5", "f7"],
+        "quiz": {
+          "prompt": "Find the bold tactical strike that punishes Black's careless setup.",
+          "solution": "f3e5",
+          "hint": "What happens if you ignore the pin on the queen and capture on e5 with the knight?",
+          "explanation": "5.Nxe5! breaks the pin brutally. If Black takes the queen (5...Bxd1??), 6.Bxf7+ Ke7 7.Nd5# is checkmate! And if Black saves the position with 5...dxe5, White simply recaptures 6.Qxg4 winning a clean pawn with the attack.",
+          "wrong_feedback": "Check ALL captures first — even ones that look illegal because of a soft pin to the queen!"
+        }
+      },
+      {
+        "heading": "3. Recognize Overloaded Defenders",
+        "fen": "3r2k1/pp3ppp/8/3q4/8/3Q4/PP3PPP/3R2K1 w - - 0 1",
+        "body": "When one enemy piece has two critical jobs — like guarding a queen AND guarding the back rank — it is overloaded. Here Black's rook on d8 defends both d5 and the 8th rank.",
+        "arrows": [["d3", "d5"], ["d1", "d8"]],
+        "highlight": ["d8", "d5", "d1"]
+      },
+      {
+        "heading": "4. Quiz: Deflection Back-Rank Mate",
+        "fen": "3r2k1/pp3ppp/8/8/8/1Q2q3/PP3PPP/3R2K1 w - - 0 1",
+        "body": "Material is completely equal — both sides have a queen and a rook — and Black just threatened your queen and back rank. Look for the forcing check FIRST.",
+        "arrows": [],
+        "highlight": ["d1", "d8", "e3"],
+        "quiz": {
+          "prompt": "White to move: find the forced checkmate in 2!",
+          "solution": "d1d8",
+          "hint": "Checks first! Trade rooks on the 8th rank? Wait — what piece is Black forced to use to block?",
+          "explanation": "1.Rd8+! forces 1...Qe8 (the rook is pinned/captured, so Black's queen must block), and 2.Rxe8# is checkmate! That is why checking CCT BEFORE retreating a hanging queen wins games instantly.",
+          "wrong_feedback": "Don't automatically retreat or trade queens when you have a forcing rook check on the back rank!"
+        }
+      },
+      {
+        "heading": "5. Your 3-Step Pre-Move Checklist",
+        "fen": "r4rk1/pp3ppp/8/3q4/3R4/8/PPQ2PPP/5RK1 w - - 0 1",
+        "body": "Before letting go of any piece:\n1) Checks: Can I give a forcing check — or does my opponent have one next turn?\n2) Captures: Is any piece hanging, overloaded, or undefended?\n3) Luft & Threats: Does my king have an escape square (h3/g3 or h6/g6) against back-rank mates?",
+        "arrows": [["d4", "d5"], ["c2", "c8"]],
+        "highlight": ["g8", "d5"]
+      }
+    ]
+  },
+  {
+    "id": "iqp-and-carlsbad",
+    "category": "middlegame",
+    "title": "QGD Structures: IQP & Tactical Vision",
+    "level": "1200 → 1450",
+    "summary": "Learn the key positional plans behind the Isolated Queen's Pawn (Panov & QGD) plus two classic tactical shots from Queen's Gambit games.",
+    "orientation": "w",
+    "steps": [
+      {
+        "heading": "1. Fighting With or Against the IQP",
+        "fen": "r1bq1rk1/pp3ppp/2n2n2/1Bbp4/8/2N1PN2/PP3PPP/R1BQ1RK1 w - - 2 10",
+        "body": "This isolated d5 pawn arises constantly in both the Queen's Gambit and the Caro-Kann Panov. Side WITH the IQP: avoid piece trades, use the e5/c5 outposts, and launch a kingside attack or central d4 break. Side AGAINST the IQP: trade minor pieces, blockade the pawn permanently with a knight on d4, and win the endgame.",
+        "arrows": [["c3", "a4"], ["f3", "d4"]],
+        "highlight": ["d5", "d4", "e5"]
+      },
+      {
+        "heading": "2. Quiz: The Elephant Trap (QGD)",
+        "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
+        "body": "One of the most famous traps in Queen's Gambit history! White thought the d5 pawn was free because the f6 knight is pinned to the queen by the g5 bishop. Prove White wrong.",
+        "arrows": [],
+        "highlight": ["d5", "g5", "d8"],
+        "quiz": {
+          "prompt": "Black to move: break the pin and win a full piece!",
+          "solution": "f6d5",
+          "hint": "Just take the knight! Check what happens if White greedily captures your queen on d8.",
+          "explanation": "6...Nxd5! If 7.Bxd8, Black unleashes 7...Bb4+! 8.Qd2 Bxd2+ 9.Kxd2 Kxd8 and comes out a clean piece ahead! Never assume a pin stops you from calculating.",
+          "wrong_feedback": "Don't respect a pin without checking forcing replies like ...Bb4+!"
+        }
+      },
+      {
+        "heading": "3. The Minority Attack Visualized",
+        "fen": "r1bqrnk1/1p2bppp/2p2n2/p2p2B1/3P4/P1NBPN2/1PQ2PPP/1R3RK1 b - - 0 12",
+        "body": "In the Carlsbad, White plays Rab1, b4, and b5. If Black answers ...axb4, White recaptures axb4 and keeps marching to b5. Once Black's c6 pawn is gone, either Black suffers a weak backward c6 pawn or an isolated d5 pawn — a textbook endgame advantage.",
+        "arrows": [["b2", "b4"], ["b4", "b5"]],
+        "highlight": ["b4", "c6", "d5"]
+      },
+      {
+        "heading": "4. Quiz: Win Material via the Overloaded Rook",
+        "fen": "3r2k1/pp3ppp/8/3q4/8/3Q4/PP3PPP/3R2K1 w - - 0 1",
+        "body": "Black's d8 rook is stuck doing double duty — guarding the queen on d5 and preventing back-rank mate. Exploit the overload directly.",
+        "arrows": [],
+        "highlight": ["d5", "d8", "d1"],
+        "quiz": {
+          "prompt": "White to move: trade queens on your terms to win a full rook!",
+          "solution": "d3d5",
+          "hint": "Capture the queen on d5! What happens when Black recaptures with 1...Rxd5?",
+          "explanation": "1.Qxd5! wins a full rook. If 1...Rxd5, White plays 2.Rxd5! — now Black is down a whole rook AND must immediately play 2...Kf8/g6 to stop Rd8#. (Notice 1...Qxd5 isn't possible, and avoiding the capture leaves Black down a full queen.)",
+          "wrong_feedback": "Check if the d8 rook is overloaded guarding both the queen on d5 and the back rank."
+        }
+      }
+    ]
   }
 ]

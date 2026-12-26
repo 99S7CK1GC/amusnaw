@@ -3,12 +3,24 @@ use serde::{Deserialize, Serialize};
 const GUIDES_JSON: &str = include_str!("../../data/guides.json");
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GuideQuiz {
+    pub prompt: String,
+    pub solution: String,
+    pub hint: String,
+    pub explanation: String,
+    #[serde(default)]
+    pub wrong_feedback: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GuideStep {
     pub heading: String,
     pub fen: String,
     pub body: String,
     pub arrows: Vec<[String; 2]>,
     pub highlight: Vec<String>,
+    #[serde(default)]
+    pub quiz: Option<GuideQuiz>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -18,6 +30,8 @@ pub struct GuideDoc {
     pub title: String,
     pub level: String,
     pub summary: String,
+    #[serde(default)]
+    pub orientation: Option<String>,
     pub steps: Vec<GuideStep>,
 }
 
@@ -29,6 +43,7 @@ pub struct GuideSummary {
     pub level: String,
     pub summary: String,
     pub step_count: usize,
+    pub quiz_count: usize,
 }
 
 pub struct GuideLibrary {
@@ -57,6 +72,7 @@ impl GuideLibrary {
                 level: d.level.clone(),
                 summary: d.summary.clone(),
                 step_count: d.steps.len(),
+                quiz_count: d.steps.iter().filter(|s| s.quiz.is_some()).count(),
             })
             .collect()
     }
@@ -69,7 +85,7 @@ impl GuideLibrary {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::chess_core::parse_fen;
+    use crate::chess_core::{apply_uci, parse_fen};
 
     #[test]
     fn all_guide_fens_are_valid_chess_positions() {
@@ -77,9 +93,17 @@ mod tests {
         assert!(lib.docs.len() >= 6);
         for doc in &lib.docs {
             for step in &doc.steps {
-                parse_fen(&step.fen).unwrap_or_else(|e| {
+                let pos = parse_fen(&step.fen).unwrap_or_else(|e| {
                     panic!("Invalid FEN in guide {} ({}): {e}", doc.id, step.heading)
                 });
+                if let Some(quiz) = &step.quiz {
+                    apply_uci(&pos, &quiz.solution).unwrap_or_else(|e| {
+                        panic!(
+                            "Illegal quiz solution {} in guide {} ({}): {e}",
+                            quiz.solution, doc.id, step.heading
+                        )
+                    });
+                }
             }
         }
     }

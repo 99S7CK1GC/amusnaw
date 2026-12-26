@@ -1413,7 +1413,13 @@ export default function App() {
           </div>
         )}
 
-        {view === 'guides' && boot && <GuidesView guides={boot.guides} onPlayFen={handlePlayFromGuide} />}
+        {view === 'guides' && boot && (
+          <GuidesView
+            guides={boot.guides}
+            onPlayFen={handlePlayFromGuide}
+            soundEnabled={soundEnabled}
+          />
+        )}
 
         {view === 'puzzles' && boot && (
           <PuzzleView

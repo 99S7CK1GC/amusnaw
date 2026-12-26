@@ -106,5 +106,221 @@
     "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 2 3",
     "solution": ["h5f7"],
     "prompt": "The bishop on c4 supports the f7 square. Deliver checkmate."
+  },
+  {
+    "id": "ck-nd6-m1",
+    "title": "Caro-Kann Smothered Mate",
+    "rating": 1000,
+    "themes": ["caroKann", "smotheredMate", "mateIn1", "openingTrap"],
+    "fen": "r1bqkb1r/pp1npppp/2p2n2/8/3PN3/8/PPP1QPPP/R1B1KBNR w KQkq - 3 6",
+    "solution": ["e4d6"],
+    "prompt": "Black played 5...Ngf6?? ignoring the pin on e7. Deliver smothered checkmate in one."
+  },
+  {
+    "id": "ck-ng5-bxf7",
+    "title": "Punish 6...h6?? in the Caro-Kann",
+    "rating": 1050,
+    "themes": ["caroKann", "mateIn1", "openingTrap"],
+    "fen": "r1bqkb1r/pp1nppp1/2p2n1p/6N1/2BP4/8/PPP2PPP/R1BQK1NR w KQkq - 0 7",
+    "solution": ["c4f7"],
+    "prompt": "Black kicked your knight with 6...h6?? forgetting about f7. Deliver checkmate."
+  },
+  {
+    "id": "ck-ne6-after-fxe6",
+    "title": "Diagonal Mate After ...fxe6??",
+    "rating": 1100,
+    "themes": ["caroKann", "openingTrap", "tactics"],
+    "fen": "r1bqkbnr/pp1np1p1/2p1p2p/8/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 0 7",
+    "solution": ["d1h5", "g7g6", "h5g6"],
+    "prompt": "Black opened the e8–h5 diagonal by capturing on e6. Force checkmate in two moves."
+  },
+  {
+    "id": "ck-bayonet-h5",
+    "title": "Stop the Bayonet Attack",
+    "rating": 1150,
+    "themes": ["caroKann", "defense", "opening"],
+    "fen": "rn1qkbnr/pp2pppp/2p3b1/3pP3/3P2PP/8/PPP2P2/RNBQKBNR b KQkq - 0 5",
+    "solution": ["h7h5"],
+    "prompt": "White threatens 6.h5 trapping your g6 bishop. Find the only move that keeps full equality."
+  },
+  {
+    "id": "ck-hillbilly-qe5",
+    "title": "Crush the Hillbilly Queen Raid",
+    "rating": 1150,
+    "themes": ["caroKann", "defense", "openingTrap"],
+    "fen": "rnbqkbnr/pp2pp1p/2p3p1/4Q3/4p3/1B6/PPPP1PPP/RNB1K1NR b KQkq - 1 5",
+    "solution": ["g8f6"],
+    "prompt": "White's premature 5.Qe5?? attacks the h8 rook. Block the diagonal while developing."
+  },
+  {
+    "id": "ck-fantasy-qh4",
+    "title": "Counter the Fantasy Variation",
+    "rating": 1200,
+    "themes": ["caroKann", "tactics", "opening"],
+    "fen": "rnbqkbnr/pp3ppp/2p5/4P3/4P3/8/PPP3PP/RNBQKBNR b KQkq - 0 5",
+    "solution": ["d8h4"],
+    "prompt": "White overextended the f-file in the Fantasy Caro-Kann. Seize the weak e1–h4 diagonal."
+  },
+  {
+    "id": "ck-two-knights-h6",
+    "title": "Two Knights Retreat Check",
+    "rating": 1250,
+    "themes": ["caroKann", "opening", "tactics"],
+    "fen": "r1bqkb1r/pp3pp1/1np1pn1p/6N1/3P4/1B6/PPP1QPPP/R1B1K1NR w KQkq - 0 9",
+    "solution": ["g5f3"],
+    "prompt": "Black attacked your g5 knight with ...h6. Find the safest retreat that keeps White's edge."
+  },
+  {
+    "id": "ck-adv-qb6",
+    "title": "Release the Advance Tension",
+    "rating": 1300,
+    "themes": ["caroKann", "opening", "tactics"],
+    "fen": "r3kbnr/pp3ppp/1qn1p3/2ppPb2/3P4/2P2N2/PP2BPPP/RNBQ1RK1 w kq - 3 8",
+    "solution": ["d4c5"],
+    "prompt": "Both d4 and b2 are under pressure from Black's queen and bishop. Find White's cleanest reply."
+  },
+  {
+    "id": "qg-qga-qf3",
+    "title": "QGA Diagonal Rook Trap",
+    "rating": 1050,
+    "themes": ["queensGambit", "openingTrap", "tactics"],
+    "fen": "rnbqkbnr/p3pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 6",
+    "solution": ["d1f3"],
+    "prompt": "Black recaptured 5...cxb5?? leaving the long diagonal wide open. Attack the undefended rook."
+  },
+  {
+    "id": "qg-qga-b4-trap",
+    "title": "Fork King and Rook on c6",
+    "rating": 1050,
+    "themes": ["queensGambit", "openingTrap", "fork"],
+    "fen": "r1bqkbnr/p3pppp/2n5/1p6/2pP4/4PQ2/1P3PPP/RNB1KBNR w KQkq - 2 7",
+    "solution": ["f3c6"],
+    "prompt": "Black blocked with 6...Nc6? leaving the knight undefended. Win material with check."
+  },
+  {
+    "id": "qg-elephant",
+    "title": "The QGD Elephant Trap",
+    "rating": 1200,
+    "themes": ["queensGambit", "openingTrap", "pin"],
+    "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
+    "solution": ["f6d5", "g5d8", "f8b4", "d1d2", "b4d2"],
+    "prompt": "White grabbed d5 trusting the pin on your queen. Break the pin and punish the blunder."
+  },
+  {
+    "id": "qg-lasker-albin",
+    "title": "The Albin Lasker Trap",
+    "rating": 1350,
+    "themes": ["queensGambit", "openingTrap", "tactics"],
+    "fen": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/4p3/PP3PPP/RN1QKBNR b KQkq - 0 6",
+    "solution": ["e3f2", "e1e2", "f2g1n"],
+    "prompt": "White fell into the classic Albin Countergambit trap. Start the forcing sequence — finish with a surprise promotion!"
+  },
+  {
+    "id": "qg-lasker-f2",
+    "title": "Knight Underpromotion Check!",
+    "rating": 1300,
+    "themes": ["queensGambit", "openingTrap", "tactics"],
+    "fen": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2KpPP/RN1Q1BNR b kq - 1 7",
+    "solution": ["f2g1n"],
+    "prompt": "Promoting to a queen lets White play Rxg1 and survive. Find the underpromotion that checks the king!"
+  },
+  {
+    "id": "qg-qga-bd7-trap",
+    "title": "Develop & Hit b5 in the QGA",
+    "rating": 1150,
+    "themes": ["queensGambit", "opening", "tactics"],
+    "fen": "rn1qkbnr/p1p1pppp/8/1b6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 6",
+    "solution": ["b1c3"],
+    "prompt": "Black's light-squared bishop jumped to b5. Develop a piece with tempo hitting the bishop."
+  },
+  {
+    "id": "qg-slav-qb3",
+    "title": "Punish Early ...Bf5 in the Slav",
+    "rating": 1200,
+    "themes": ["queensGambit", "opening", "tactics"],
+    "fen": "rn1qkb1r/pp2pppp/5n2/3p1b2/3P4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 6",
+    "solution": ["d1b3"],
+    "prompt": "Black brought the bishop outside too soon leaving b7 weak. Hit both b7 and d5 with one move."
+  },
+  {
+    "id": "qg-cambridge-pin",
+    "title": "Handle the Cambridge Springs Pin",
+    "rating": 1350,
+    "themes": ["queensGambit", "defense", "opening"],
+    "fen": "r1b1k2r/pp1n1ppp/2p1p3/q2n2B1/1b1P4/2N1PN2/PP1Q1PPP/R3KB1R w KQkq - 2 9",
+    "solution": ["a1c1"],
+    "prompt": "Black piles pressure on your pinned c3 knight along the a5–e1 diagonal. Reinforce it calmly."
+  },
+  {
+    "id": "t-deflect-backrank",
+    "title": "Back-Rank Queen Sacrifice",
+    "rating": 1050,
+    "themes": ["climbing1400", "backRankMate", "mateIn1", "deflection"],
+    "fen": "2r3k1/5ppp/8/8/2Q5/8/5PPP/3R2K1 w - - 0 1",
+    "solution": ["c4c8"],
+    "prompt": "Black's c8 rook looks safe behind its pawn shield. Strike the back rank immediately."
+  },
+  {
+    "id": "t-opera-backrank",
+    "title": "Deflect the Back-Rank Rook",
+    "rating": 1100,
+    "themes": ["climbing1400", "backRankMate", "deflection"],
+    "fen": "3r2k1/5ppp/8/8/4Q3/8/5PPP/4R1K1 w - - 0 1",
+    "solution": ["e4e8", "d8e8", "e1e8"],
+    "prompt": "Clear the 8th rank with a forcing queen sacrifice leading to checkmate."
+  },
+  {
+    "id": "t-deflect-eq",
+    "title": "Checks First: Equal-Material Mate",
+    "rating": 1200,
+    "themes": ["climbing1400", "backRankMate", "deflection"],
+    "fen": "3r2k1/pp3ppp/8/8/8/1Q2q3/PP3PPP/3R2K1 w - - 0 1",
+    "solution": ["d1d8", "e3e8", "d8e8"],
+    "prompt": "Before trading queens, check your forcing checks. Force mate in two!"
+  },
+  {
+    "id": "t-deflect-winq",
+    "title": "Overloaded Rook Wins the Rook",
+    "rating": 1150,
+    "themes": ["climbing1400", "deflection", "tactics"],
+    "fen": "3r2k1/pp3ppp/8/3q4/8/3Q4/PP3PPP/3R2K1 w - - 0 1",
+    "solution": ["d3d5", "d8d5", "d1d5"],
+    "prompt": "Black's d8 rook is overloaded guarding both the queen and the back rank. Cash in on the d-file!"
+  },
+  {
+    "id": "t-deflect-queen",
+    "title": "Hanging Queen on the d-File",
+    "rating": 1200,
+    "themes": ["climbing1400", "tactics"],
+    "fen": "r4rk1/pp3ppp/8/3q4/3R4/8/PPQ2PPP/5RK1 w - - 0 1",
+    "solution": ["d4d5"],
+    "prompt": "Always scan for loose pieces first — grab Black's undefended queen on d5."
+  },
+  {
+    "id": "t-legal-trap",
+    "title": "Spot Legal's Trap",
+    "rating": 1250,
+    "themes": ["climbing1400", "openingTrap", "tactics"],
+    "fen": "rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
+    "solution": ["f3e5"],
+    "prompt": "Black pinned your knight to the queen. Ignore the soft pin and launch a winning strike."
+  },
+  {
+    "id": "t-legal-finish",
+    "title": "Finish Legal's Trap Mate!",
+    "rating": 1200,
+    "themes": ["climbing1400", "openingTrap", "mateIn1", "tactics"],
+    "fen": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6",
+    "solution": ["c4f7", "e8e7", "c3d5"],
+    "prompt": "Black fell for it and took your queen with 5...Bxd1??. Deliver forced checkmate in two moves!"
+  },
+  {
+    "id": "t-smother-m2",
+    "title": "Smothered Fork Threat on f7",
+    "rating": 1350,
+    "themes": ["climbing1400", "fork", "tactics"],
+    "fen": "r4r1k/6pp/8/4N3/8/1Q6/6PP/6K1 w - - 0 1",
+    "solution": ["e5f7"],
+    "prompt": "Black's king looks safe in the corner. Jump in with a knight check that forces material gains — or smothered mate if Black plays ...Kg8!"
   }
 ]

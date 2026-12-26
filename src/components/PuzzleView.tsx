@@ -14,6 +14,28 @@ interface PuzzleViewProps {
 type PuzzleStatus = 'idle' | 'wrong' | 'solved';
 type MobilePane = 'board' | 'puzzle';
 
+const THEME_LABELS: Record<string, string> = {
+  caroKann: 'Caro-Kann',
+  queensGambit: "Queen's Gambit",
+  climbing1400: '1100→1400',
+  openingTrap: 'Opening Trap',
+  opening: 'Opening',
+  defense: 'Defense',
+  backRankMate: 'Back Rank',
+  smotheredMate: 'Smothered Mate',
+  mateIn1: 'Mate in 1',
+  deflection: 'Deflection',
+  fork: 'Fork',
+  pin: 'Pin',
+  skewer: 'Skewer',
+  endgame: 'Endgame',
+  tactics: 'Tactics',
+};
+
+function themeLabel(theme: string): string {
+  return THEME_LABELS[theme] ?? theme;
+}
+
 export function PuzzleView({ themes, stats, onStatsChange, soundEnabled }: PuzzleViewProps) {
   const [theme, setTheme] = useState<string | null>(null);
   const [index, setIndex] = useState(0);
@@ -230,7 +252,7 @@ export function PuzzleView({ themes, stats, onStatsChange, soundEnabled }: Puzzl
                 className={`chip ${theme === t ? 'is-active' : ''}`}
                 onClick={() => { setTheme(t); setIndex(0); }}
               >
-                {t}
+                {themeLabel(t)}
               </button>
             ))}
           </div>
@@ -246,7 +268,7 @@ export function PuzzleView({ themes, stats, onStatsChange, soundEnabled }: Puzzl
             <div className="chip-row">
               {puzzle.themes.map((t) => (
                 <span key={t} className="badge">
-                  {t}
+                  {themeLabel(t)}
                 </span>
               ))}
             </div>
