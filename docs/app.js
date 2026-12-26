@@ -211,31 +211,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Copy buttons
-  document.querySelectorAll('.copy-btn').forEach((btn) => {
-    const origLabel = btn.textContent.trim();
-    btn.addEventListener('click', async () => {
-      const text = btn.dataset.copy || '';
-      try {
-        await navigator.clipboard.writeText(text);
-        btn.textContent = 'Copied';
-      } catch {
-        btn.textContent = 'Select manually';
-      }
-      window.setTimeout(() => {
-        btn.textContent = origLabel;
-      }, 1800);
-    });
-  });
-
-  // Progressive enhancement: hydrate latest GitHub Release links and sizes
+  // Progressive enhancement: keep latest release links and friendly sizes current
   hydrateLatestRelease();
 });
 
 function formatBytes(bytes) {
   if (!Number.isFinite(bytes) || bytes <= 0) return '';
   const mb = bytes / (1024 * 1024);
-  return mb >= 100 ? `${mb.toFixed(0)} MB` : `${mb.toFixed(1)} MB`;
+  return `${Math.round(mb)} MB`;
 }
 
 async function hydrateLatestRelease() {
@@ -255,15 +238,12 @@ async function hydrateLatestRelease() {
     const apk = assets.find((a) => a.name.endsWith('.apk'));
     const appimage = assets.find((a) => a.name.endsWith('.AppImage'));
     const deb = assets.find((a) => a.name.endsWith('.deb'));
-    const sums = assets.find((a) => a.name === 'SHA256SUMS.txt');
 
     if (apk) {
       const link = document.querySelector('[data-asset-link="apk"]');
       if (link) link.href = apk.browser_download_url;
       const meta = document.querySelector('[data-asset-meta="apk"]');
-      if (meta) meta.textContent = `${apk.name} (${formatBytes(apk.size)})`;
-      const adbBtn = document.querySelector('[data-adb-copy]');
-      if (adbBtn) adbBtn.dataset.copy = `adb install -r ${apk.name}`;
+      if (meta) meta.textContent = `Android 10+ · ${formatBytes(apk.size)} · Free`;
     }
     if (appimage) {
       const link = document.querySelector('[data-asset-link="appimage"]');
@@ -276,13 +256,9 @@ async function hydrateLatestRelease() {
     if (appimage || deb) {
       const meta = document.querySelector('[data-asset-meta="linux"]');
       const parts = [];
-      if (appimage) parts.push(`AppImage (${formatBytes(appimage.size)})`);
-      if (deb) parts.push(`.deb (${formatBytes(deb.size)})`);
-      if (meta && parts.length) meta.textContent = parts.join(' · ');
-    }
-    if (sums) {
-      const link = document.querySelector('[data-asset-link="checksums"]');
-      if (link) link.href = sums.browser_download_url;
+      if (appimage) parts.push(`AppImage ${formatBytes(appimage.size)}`);
+      if (deb) parts.push(`.deb ${formatBytes(deb.size)}`);
+      if (meta && parts.length) meta.textContent = `${parts.join(' · ')} · Free`;
     }
 
     const summary = document.querySelector('[data-release-summary]');
@@ -295,8 +271,8 @@ async function hydrateLatestRelease() {
           })
         : '';
       summary.textContent = dateStr
-        ? `Latest release ${tag} · published ${dateStr} · SHA-256 verified.`
-        : `Latest release ${tag} · SHA-256 verified.`;
+        ? `Version ${tag} · Updated ${dateStr}`
+        : `Version ${tag} · Free and open source.`;
     }
   } catch {
     // Keep static release links intact when offline or rate-limited.

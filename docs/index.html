@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Amusnaw — Local-first chess coach powered by Stockfish 19</title>
+    <title>Amusnaw — A calm, offline chess coach</title>
     <meta
       name="description"
-      content="Amusnaw is a private, offline chess coach built with Rust, Tauri v2, and Stockfish 19. Play human-paced games, study 3,865 openings, drill tactics, and review games on Linux and Android."
+      content="Play chess at your own pace, get friendly feedback after every move, and learn openings and endgames offline on Android and Linux. Free with no account or ads."
     />
     <meta name="theme-color" content="#080c12" />
     <link rel="icon" type="image/svg+xml" href="./assets/amusnaw-mark.svg" />
@@ -21,18 +21,16 @@
         <a class="brand" href="#top" aria-label="Amusnaw home">
           <img src="./assets/amusnaw-mark.svg" width="28" height="28" alt="" aria-hidden="true" />
           <span class="brand-name">Amusnaw</span>
-          <span class="brand-tag">Stockfish 19</span>
         </a>
 
         <nav class="site-nav" aria-label="Primary">
           <a href="#features">Features</a>
-          <a href="#study">Study Library</a>
-          <a href="#architecture">Architecture</a>
+          <a href="#lessons">Lessons</a>
           <a href="#download">Download</a>
         </nav>
 
         <div class="header-actions">
-          <a class="btn btn-primary btn-sm" href="#download">Get Amusnaw</a>
+          <a class="btn btn-primary btn-sm" href="#download">Download</a>
         </div>
       </div>
     </header>
@@ -42,12 +40,12 @@
       <section class="hero" id="top">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Local-first · Zero API keys · Open source</p>
-            <h1 class="display-title">A quiet chess coach that never leaves your device.</h1>
+            <p class="eyebrow">Free · Works offline · No account needed</p>
+            <h1 class="display-title">Play chess and actually understand every move.</h1>
             <p class="hero-lead">
-              Built in Rust and Tauri v2 with Stockfish 19 running locally. Play at a human pace,
-              see instant move feedback, study core principles, and review every game offline on
-              Linux and Android.
+              A calm chess coach that lives on your phone or computer. Play at a comfortable
+              level, see simple feedback after every move, and learn at your own pace — even
+              without Wi-Fi.
             </p>
 
             <div class="hero-ctas">
@@ -57,42 +55,31 @@
                   <path d="m7 10 5 5 5-5" />
                   <path d="M5 20h14" />
                 </svg>
-                Download APK &amp; Desktop
+                Download for free
               </a>
-              <a class="btn btn-secondary" href="https://github.com/99S7CK1GC/amusnaw" target="_blank" rel="noopener noreferrer">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
-                </svg>
-                View Source
-              </a>
+              <a class="btn btn-secondary" href="#lessons">See what’s inside</a>
             </div>
 
-            <dl class="spec-strip" aria-label="Included locally">
+            <dl class="spec-strip" aria-label="Highlights">
               <div class="spec-item">
-                <dt>Engine</dt>
-                <dd class="mono">Stockfish 19</dd>
+                <dt>Offline</dt>
+                <dd>No internet needed</dd>
               </div>
               <div class="spec-item">
-                <dt>Opening book</dt>
-                <dd class="mono">3,865 lines</dd>
+                <dt>Private</dt>
+                <dd>No sign-up or ads</dd>
               </div>
               <div class="spec-item">
-                <dt>Storage</dt>
-                <dd class="mono">Local SQLite</dd>
-              </div>
-              <div class="spec-item">
-                <dt>License</dt>
-                <dd class="mono">MIT</dd>
+                <dt>Devices</dt>
+                <dd>Android &amp; Linux</dd>
               </div>
             </dl>
           </div>
 
           <!-- Interactive Live Study Board -->
-          <div class="showcase-shell" aria-label="Interactive Amusnaw study board preview">
+          <div class="showcase-shell" id="board-preview" aria-label="Interactive Amusnaw lesson preview">
             <div class="showcase-chrome">
-              <div class="showcase-title-group">
-                <span class="showcase-label">Live study preview</span>
-              </div>
+              <span class="showcase-label">Try a quick lesson</span>
               <div class="theme-switch" role="group" aria-label="Board theme">
                 <button type="button" class="theme-btn active" data-set-theme="slate" aria-pressed="true">Slate</button>
                 <button type="button" class="theme-btn" data-set-theme="sand" aria-pressed="false">Sand</button>
@@ -107,7 +94,7 @@
               </div>
 
               <div class="board-frame">
-                <div class="chess-board" id="hero-board" role="img" aria-label="Chessboard showing selected study position"></div>
+                <div class="chess-board" id="hero-board" role="img" aria-label="Chessboard showing selected lesson position"></div>
                 <svg class="board-arrows" id="hero-arrows" viewBox="0 0 800 800" aria-hidden="true"></svg>
               </div>
             </div>
@@ -115,8 +102,8 @@
             <div class="coach-readout" aria-live="polite">
               <div class="coach-readout-head">
                 <div>
-                  <span class="coach-badge mono" id="lesson-badge">Opening</span>
-                  <h2 class="coach-heading" id="lesson-heading">The Signature Setup</h2>
+                  <span class="coach-badge" id="lesson-badge">Opening</span>
+                  <h2 class="coach-heading" id="lesson-heading">Italian Game — The Signature Setup</h2>
                 </div>
                 <div class="step-controls">
                   <button type="button" class="icon-btn" id="lesson-prev" aria-label="Previous position">
@@ -133,7 +120,7 @@
                 </div>
               </div>
               <p class="coach-body" id="lesson-body"></p>
-              <div class="lesson-pills" role="tablist" aria-label="Choose a study position">
+              <div class="lesson-pills" role="tablist" aria-label="Choose a lesson">
                 <button type="button" class="lesson-pill active" role="tab" aria-selected="true" data-lesson-idx="0">Italian Game</button>
                 <button type="button" class="lesson-pill" role="tab" aria-selected="false" data-lesson-idx="1">London Pyramid</button>
                 <button type="button" class="lesson-pill" role="tab" aria-selected="false" data-lesson-idx="2">Knight Fork</button>
@@ -145,75 +132,61 @@
       </section>
 
       <!-- FEATURES -->
-      <section class="section" id="features">
+      <section class="section section-bordered" id="features">
         <div class="container">
           <div class="section-head">
-            <p class="eyebrow">Core capabilities</p>
-            <h2 class="section-title">Everything needed to play, learn, and review offline.</h2>
+            <h2 class="section-title">Everything you need to improve — nothing in the way.</h2>
             <p class="section-lead">
-              No accounts, no browser tabs keeping zombie processes alive, and no rate-limited
-              cloud prompts. Amusnaw shuts down its engine cleanly the moment you close the app.
+              No pop-ups, no timers pushing you to upgrade, and no accounts. Open the app, pick
+              your level, and play a quiet game of chess.
             </p>
           </div>
 
           <div class="pillars-grid">
             <article class="pillar-card">
-              <div class="pillar-meta mono">01 · Play</div>
-              <h3 class="pillar-title">Human-paced Stockfish games</h3>
+              <div class="pillar-meta">01 · Play</div>
+              <h3 class="pillar-title">Matches your level</h3>
               <p class="pillar-copy">
-                Dial engine strength with an Elo slider instead of facing instant, robotic replies.
-                Moves receive clear Chess.com-style marks near the piece, and blunders trigger a
-                takeback prompt explaining what went wrong.
+                Choose how strong you want your opponent to be and play at a relaxed, human pace.
+                If you make a big blunder, Amusnaw offers a quick takeback and explains what
+                happened.
               </p>
             </article>
 
             <article class="pillar-card">
-              <div class="pillar-meta mono">02 · Openings</div>
-              <h3 class="pillar-title">3,865 embedded ECO lines</h3>
+              <div class="pillar-meta">02 · Feedback</div>
+              <h3 class="pillar-title">Clear coaching marks</h3>
               <p class="pillar-copy">
-                Instant local lookup matches your exact move sequence against a bundled opening
-                TSV — no false "book" flags after you leave theory, and clear candidate moves while
-                still inside the opening tree.
+                Every move gets an easy-to-read badge right on the board — from book moves and
+                best moves to mistakes — with arrows showing the stronger idea.
               </p>
             </article>
 
             <article class="pillar-card">
-              <div class="pillar-meta mono">03 · Guides &amp; Puzzles</div>
-              <h3 class="pillar-title">Interactive lessons and tactics</h3>
+              <div class="pillar-meta">03 · Learn &amp; Review</div>
+              <h3 class="pillar-title">Built-in lessons &amp; history</h3>
               <p class="pillar-copy">
-                Walk through 7 structured guides covering opening principles, middlegame planning,
-                tactical motifs, and essential rook endgames, then sharpen calculation with 12
-                built-in tactical puzzles.
-              </p>
-            </article>
-
-            <article class="pillar-card">
-              <div class="pillar-meta mono">04 · Review &amp; Storage</div>
-              <h3 class="pillar-title">Local SQLite history &amp; PGN</h3>
-              <p class="pillar-copy">
-                Save games directly to an on-device SQLite database, step backward or forward
-                through any ply, and import or export standard PGN files without uploading your
-                repertoire anywhere.
+                Practice openings, tactics, and endgames with guided boards and puzzles. All your
+                games stay saved on your device so you can replay them anytime.
               </p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- STUDY LIBRARY + MOVE GRADING -->
-      <section class="section section-bordered" id="study">
+      <!-- LESSONS + MOVE FEEDBACK -->
+      <section class="section section-bordered" id="lessons">
         <div class="container study-split">
           <div class="study-panel">
             <div class="section-head compact">
-              <p class="eyebrow">Built-in curriculum</p>
-              <h2 class="section-title">7 structured guides, bundled out of the box.</h2>
+              <h2 class="section-title">7 beginner-friendly lessons included.</h2>
               <p class="section-lead">
-                Every lesson pairs a board position with highlighted key squares, directional
-                arrows, and concise reasoning written for practical play.
+                Step through classic openings, simple plans, and essential endgames right inside
+                the app.
               </p>
             </div>
 
-            <div class="curriculum-tabs" role="tablist" aria-label="Filter guide category">
+            <div class="curriculum-tabs" role="tablist" aria-label="Filter lesson category">
               <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-cat="all">All (7)</button>
               <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="opening">Openings (3)</button>
               <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="middlegame">Middlegame (2)</button>
@@ -224,96 +197,95 @@
               <li class="guide-row" data-cat="opening">
                 <div>
                   <h3 class="guide-name">The 4 Golden Opening Principles</h3>
-                  <p class="guide-desc">Center control, piece development, early castling, and avoiding wasted tempos.</p>
+                  <p class="guide-desc">Control the center, develop your pieces, castle early, and stay ahead.</p>
                 </div>
-                <span class="guide-tag mono">Opening · Beginner</span>
+                <span class="guide-tag">Beginner</span>
               </li>
               <li class="guide-row" data-cat="opening">
                 <div>
-                  <h3 class="guide-name">The Italian Game (Giuoco Piano)</h3>
-                  <p class="guide-desc">Pressure on f7, slow c3–d3 buildup, and timing the central d4 break.</p>
+                  <h3 class="guide-name">The Italian Game</h3>
+                  <p class="guide-desc">Put early pressure on f7 and build a solid center with c3 and d3.</p>
                 </div>
-                <span class="guide-tag mono">Opening · Beginner</span>
+                <span class="guide-tag">Beginner</span>
               </li>
               <li class="guide-row" data-cat="opening">
                 <div>
                   <h3 class="guide-name">The London System</h3>
-                  <p class="guide-desc">The Bf4 + e3 pyramid structure and securing the e5 knight outpost.</p>
+                  <p class="guide-desc">A reliable setup with a strong bishop and a simple attacking plan.</p>
                 </div>
-                <span class="guide-tag mono">Opening · Beginner</span>
+                <span class="guide-tag">Beginner</span>
               </li>
               <li class="guide-row" data-cat="middlegame">
                 <div>
-                  <h3 class="guide-name">How to Find a Middlegame Plan</h3>
-                  <p class="guide-desc">Improve your worst piece, contest open files, and target pawn weaknesses.</p>
+                  <h3 class="guide-name">How to Find a Plan</h3>
+                  <p class="guide-desc">Spot weak pawns, activate quiet pieces, and take open files.</p>
                 </div>
-                <span class="guide-tag mono">Middlegame · Intermediate</span>
+                <span class="guide-tag">Intermediate</span>
               </li>
               <li class="guide-row" data-cat="middlegame">
                 <div>
                   <h3 class="guide-name">Core Tactical Patterns</h3>
-                  <p class="guide-desc">Knight forks, absolute pins, and spotting back-rank weaknesses early.</p>
+                  <p class="guide-desc">Learn to spot knight forks, pins, and back-rank traps.</p>
                 </div>
-                <span class="guide-tag mono">Middlegame · Beginner</span>
+                <span class="guide-tag">Beginner</span>
               </li>
               <li class="guide-row" data-cat="endgame">
                 <div>
-                  <h3 class="guide-name">King &amp; Pawn: Opposition &amp; Rule of the Square</h3>
-                  <p class="guide-desc">Seizing direct opposition and judging pawn races without counting wrong.</p>
+                  <h3 class="guide-name">King &amp; Pawn Endgames</h3>
+                  <p class="guide-desc">Master opposition and quickly tell when a pawn can promote.</p>
                 </div>
-                <span class="guide-tag mono">Endgame · Beginner</span>
+                <span class="guide-tag">Beginner</span>
               </li>
               <li class="guide-row" data-cat="endgame">
                 <div>
                   <h3 class="guide-name">Rook Endgames: Lucena &amp; Philidor</h3>
-                  <p class="guide-desc">3rd-rank defense to hold draws and building a bridge to force promotion.</p>
+                  <p class="guide-desc">The two classic patterns for winning — or holding a draw — with rooks.</p>
                 </div>
-                <span class="guide-tag mono">Endgame · Intermediate</span>
+                <span class="guide-tag">Intermediate</span>
               </li>
             </ul>
           </div>
 
-          <aside class="grading-card" aria-label="Move classification scale">
-            <p class="eyebrow">Instant move feedback</p>
-            <h3 class="grading-title">Real coaching signals, not just centipawns.</h3>
+          <aside class="grading-card" aria-label="Move feedback guide">
+            <h3 class="grading-title">Instant move marks</h3>
             <p class="grading-copy">
-              After each move, Amusnaw compares your position before and after search to surface a
-              clear mark right beside the piece.
+              After each move, a small badge appears on the piece so you know how you did at a
+              glance.
             </p>
             <ul class="grade-list">
               <li class="grade-row">
                 <span class="grade-dot grade-book" aria-hidden="true">B</span>
                 <div>
                   <strong>Book</strong>
-                  <span>Follows a recognized line in the bundled ECO table.</span>
+                  <span>A well-known opening move.</span>
                 </div>
               </li>
               <li class="grade-row">
                 <span class="grade-dot grade-best" aria-hidden="true">★</span>
                 <div>
                   <strong>Best / Great</strong>
-                  <span>Matches the engine's top choice or keeps strong initiative.</span>
+                  <span>The strongest move in the position.</span>
                 </div>
               </li>
               <li class="grade-row">
                 <span class="grade-dot grade-good" aria-hidden="true">✓</span>
                 <div>
                   <strong>Good</strong>
-                  <span>Solid practical move with minimal evaluation loss.</span>
+                  <span>A solid move that keeps you comfortable.</span>
                 </div>
               </li>
               <li class="grade-row">
                 <span class="grade-dot grade-inacc" aria-hidden="true">?!</span>
                 <div>
                   <strong>Inaccuracy / Mistake</strong>
-                  <span>Drops tempo or material; highlights the stronger candidate.</span>
+                  <span>A better option was available — shown with an arrow.</span>
                 </div>
               </li>
               <li class="grade-row">
                 <span class="grade-dot grade-blunder" aria-hidden="true">??</span>
                 <div>
                   <strong>Blunder</strong>
-                  <span>Prompts you to step back and inspect why the move loses.</span>
+                  <span>Lets you step back and see what went wrong.</span>
                 </div>
               </li>
             </ul>
@@ -321,60 +293,14 @@
         </div>
       </section>
 
-      <!-- ARCHITECTURE -->
-      <section class="section section-bordered" id="architecture">
-        <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">Architecture</p>
-            <h2 class="section-title">Small native shell. Serious engine underneath.</h2>
-            <p class="section-lead">
-              A thin React 19 interface talks over Tauri v2 IPC to a compiled Rust backend that
-              owns game legality, persistence, and the Stockfish subprocess lifecycle.
-            </p>
-          </div>
-
-          <div class="arch-flow" role="list" aria-label="Local architecture pipeline">
-            <div class="arch-node" role="listitem">
-              <span class="arch-layer mono">UI Layer</span>
-              <h3>React 19 + TypeScript</h3>
-              <p>SVG board, smooth GPU piece slides, eval bar, and mobile layout below 900px.</p>
-            </div>
-            <div class="arch-arrow" aria-hidden="true">→</div>
-            <div class="arch-node" role="listitem">
-              <span class="arch-layer mono">Bridge</span>
-              <h3>Tauri v2 IPC</h3>
-              <p>Typed commands and streaming <code>engine://info</code> events with zero web server.</p>
-            </div>
-            <div class="arch-arrow" aria-hidden="true">→</div>
-            <div class="arch-node" role="listitem">
-              <span class="arch-layer mono">Rust Core</span>
-              <h3>shakmaty + rusqlite</h3>
-              <p>Move validation, book matching, coaching notes, and bundled SQLite storage.</p>
-            </div>
-            <div class="arch-arrow" aria-hidden="true">→</div>
-            <div class="arch-node" role="listitem">
-              <span class="arch-layer mono">Engine</span>
-              <h3>Stockfish 19 NNUE</h3>
-              <p>Local UCI process on Linux and bundled <code>libstockfish.so</code> on Android arm64.</p>
-            </div>
-          </div>
-
-          <div class="arch-footnotes">
-            <p><strong>Privacy by design:</strong> No analytics, no sign-in, and no mandatory API key. An optional local Ollama endpoint can be configured in settings for extra prose explanations.</p>
-            <p><strong>Clean exit:</strong> Closing the window sends a shutdown signal to the Stockfish actor so nothing lingers in RAM or CPU.</p>
-          </div>
-        </div>
-      </section>
-
       <!-- DOWNLOAD -->
       <section class="section section-bordered" id="download">
         <div class="container">
           <div class="section-head">
-            <p class="eyebrow">Downloads</p>
-            <h2 class="section-title">Run Amusnaw natively on phone or desktop.</h2>
+            <h2 class="section-title">Download Amusnaw</h2>
             <p class="section-lead">
-              Official binaries are published on GitHub Releases as soon as each build is verified.
-              Both builds run completely offline once installed.
+              Free to install on Android phones and Linux computers. Works completely offline as
+              soon as you open it.
             </p>
           </div>
 
@@ -382,49 +308,37 @@
             <article class="download-card download-primary">
               <div class="download-top">
                 <div>
-                  <span class="platform-pill mono">Android · arm64-v8a</span>
-                  <h3 class="download-title">Amusnaw APK</h3>
+                  <span class="platform-pill">Phone</span>
+                  <h3 class="download-title">Android</h3>
                 </div>
                 <span class="version-chip mono" data-release-tag>v0.1.1</span>
               </div>
               <p class="download-desc">
-                Signed release APK including Stockfish 19 compiled with ARMv8 NEON and embedded
-                NNUE network inside <code>jniLibs/arm64-v8a/libstockfish.so</code>. Responsive touch
-                board and on-device SQLite game storage.
+                Play and learn anywhere on your phone, with touch-friendly controls and built-in
+                lessons.
               </p>
-              <dl class="req-list">
-                <div><dt>Requires</dt><dd>Android 10+ (API 29), 64-bit ARM</dd></div>
-                <div><dt>Network</dt><dd>Not required (100% offline)</dd></div>
-                <div><dt>Package</dt><dd data-asset-meta="apk">Signed APK · GitHub Releases</dd></div>
-              </dl>
+              <p class="download-meta" data-asset-meta="apk">For most modern Android phones · Free</p>
               <div class="download-actions">
                 <a class="btn btn-primary" data-asset-link="apk" href="https://github.com/99S7CK1GC/amusnaw/releases/latest/download/Amusnaw-v0.1.1-android-arm64.apk">
-                  Download APK
+                  Download for Android
                 </a>
-                <button type="button" class="btn btn-secondary copy-btn" data-adb-copy data-copy="adb install -r Amusnaw-v0.1.1-android-arm64.apk">
-                  Copy adb command
-                </button>
               </div>
+              <p class="download-hint">Open the downloaded file to install. Allow installs from your browser if prompted.</p>
             </article>
 
             <article class="download-card">
               <div class="download-top">
                 <div>
-                  <span class="platform-pill mono">Linux · x86_64</span>
-                  <h3 class="download-title">Amusnaw Desktop</h3>
+                  <span class="platform-pill">Computer</span>
+                  <h3 class="download-title">Linux</h3>
                 </div>
                 <span class="version-chip mono" data-release-tag>v0.1.1</span>
               </div>
               <p class="download-desc">
-                Stripped native Rust + Tauri v2 desktop bundles with Stockfish 19 included as a
-                conflict-free sidecar (<code>amusnaw-stockfish</code>). Also honors any custom
-                Stockfish path set in Settings.
+                A fast, quiet desktop app with a big chessboard, full game review, and saved
+                history.
               </p>
-              <dl class="req-list">
-                <div><dt>Requires</dt><dd>Linux x86_64, WebKitGTK 4.1</dd></div>
-                <div><dt>Network</dt><dd>Not required (optional local Ollama)</dd></div>
-                <div><dt>Packages</dt><dd data-asset-meta="linux">AppImage &amp; .deb · GitHub Releases</dd></div>
-              </dl>
+              <p class="download-meta" data-asset-meta="linux">Choose AppImage (works anywhere) or .deb (Ubuntu &amp; Debian)</p>
               <div class="download-actions">
                 <a class="btn btn-primary" data-asset-link="appimage" href="https://github.com/99S7CK1GC/amusnaw/releases/latest/download/Amusnaw-v0.1.1-linux-x86_64.AppImage">
                   Download AppImage
@@ -433,32 +347,19 @@
                   Download .deb
                 </a>
               </div>
+              <p class="download-hint">No account or setup required — just open Amusnaw and start playing.</p>
             </article>
           </div>
 
           <div class="release-bar" id="release-meta" aria-live="polite">
             <span class="release-meta-text" data-release-summary>
-              Official builds are published automatically by GitHub Actions with SHA-256 verification.
+              Version v0.1.1 · Free and open source.
             </span>
             <div class="release-meta-links">
-              <a data-asset-link="checksums" href="https://github.com/99S7CK1GC/amusnaw/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
-              <a href="https://github.com/99S7CK1GC/amusnaw/releases" target="_blank" rel="noopener noreferrer">All releases</a>
-              <a href="https://github.com/99S7CK1GC/amusnaw" target="_blank" rel="noopener noreferrer">Source repo</a>
+              <a href="https://github.com/99S7CK1GC/amusnaw/releases" target="_blank" rel="noopener noreferrer">All versions</a>
+              <a href="https://github.com/99S7CK1GC/amusnaw" target="_blank" rel="noopener noreferrer">Source code</a>
             </div>
           </div>
-
-          <details class="build-details">
-            <summary>Build from source locally</summary>
-            <div class="code-box">
-              <pre><code>git clone https://github.com/99S7CK1GC/amusnaw.git
-cd amusnaw
-pnpm install
-pnpm tauri build</code></pre>
-              <button type="button" class="btn btn-sm btn-secondary copy-btn" data-copy="git clone https://github.com/99S7CK1GC/amusnaw.git && cd amusnaw && pnpm install && pnpm tauri build">
-                Copy
-              </button>
-            </div>
-          </details>
         </div>
       </section>
     </main>
@@ -469,15 +370,14 @@ pnpm tauri build</code></pre>
           <img src="./assets/amusnaw-mark.svg" width="24" height="24" alt="" aria-hidden="true" />
           <div>
             <span class="footer-name">Amusnaw</span>
-            <p class="footer-note">Amazigh for <em>sage</em> or <em>wise teacher</em>. Local-first chess coaching, MIT licensed.</p>
+            <p class="footer-note">Amazigh for <em>wise teacher</em>. Free, private chess coaching.</p>
           </div>
         </div>
         <div class="footer-links">
           <a href="#features">Features</a>
-          <a href="#study">Study Library</a>
-          <a href="#architecture">Architecture</a>
+          <a href="#lessons">Lessons</a>
+          <a href="#download">Download</a>
           <a href="https://github.com/99S7CK1GC/amusnaw" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/99S7CK1GC/amusnaw/releases" target="_blank" rel="noopener noreferrer">Releases</a>
         </div>
       </div>
     </footer>
