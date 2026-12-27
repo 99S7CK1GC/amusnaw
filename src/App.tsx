@@ -45,6 +45,8 @@ import { PuzzleView } from './components/PuzzleView';
 import { ReviewView, type ReviewSeed } from './components/ReviewView';
 import { SettingsModal, type BoardTheme, type ColorMode } from './components/SettingsModal';
 import { MatchSetupSheet, type PlayerSide, type PlayMode } from './components/MatchSetupSheet';
+import type { UpdateCheckResult } from './lib/ipc';
+import { checkForUpdate, getAppVersion } from './lib/updater';
 
 type ViewMode = 'play' | 'guides' | 'puzzles' | 'review';
 
@@ -91,6 +93,26 @@ export default function App() {
 
   // Settings, sheets & preferences
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [appVersion, setAppVersion] = useState('');
+  const [availableUpdate, setAvailableUpdate] = useState<UpdateCheckResult | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    getAppVersion().then((v) => {
+      if (active) setAppVersion(v);
+    });
+    const timer = window.setTimeout(() => {
+      checkForUpdate()
+        .then((res) => {
+          if (active && res.has_update) setAvailableUpdate(res);
+        })
+        .catch(() => {});
+    }, 2500);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, []);
   const [matchOpen, setMatchOpen] = useState(false);
   const [coachSheetOpen, setCoachSheetOpen] = useState(false);
   const [stockfishPath, setStockfishPath] = useState('');
@@ -1264,8 +1286,9 @@ export default function App() {
             <button className="icon-btn" style={{ width: '100%' }} title={soundEnabled ? 'Mute audio' : 'Unmute audio'} aria-label="Toggle sound" onClick={handleToggleSound}>
               {soundEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
             </button>
-            <button className="icon-btn" style={{ width: '100%' }} title="Settings" aria-label="Open settings" onClick={() => setSettingsOpen(true)}>
+            <button className="icon-btn has-update-anchor" style={{ width: '100%' }} title={availableUpdate ? `Update available (v${availableUpdate.latest_version})` : 'Settings'} aria-label="Open settings" onClick={() => setSettingsOpen(true)}>
               <Settings size={15} />
+              {availableUpdate && <span className="update-dot" aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -1287,8 +1310,9 @@ export default function App() {
           <button className="icon-btn" aria-label="Toggle sound" onClick={handleToggleSound}>
             {soundEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
           </button>
-          <button className="icon-btn" aria-label="Open settings" onClick={() => setSettingsOpen(true)}>
+          <button className="icon-btn has-update-anchor" aria-label="Open settings" onClick={() => setSettingsOpen(true)}>
             <Settings size={15} />
+            {availableUpdate && <span className="update-dot" aria-hidden="true" />}
           </button>
         </div>
       </header>
@@ -1559,6 +1583,9 @@ export default function App() {
           colorMode={colorMode}
           soundEnabled={soundEnabled}
           dbPath={boot.db_path}
+          appVersion={appVersion}
+          initialUpdate={availableUpdate}
+          onUpdateFound={setAvailableUpdate}
           onClose={() => setSettingsOpen(false)}
           onPreviewColorMode={applyColorMode}
           onPreviewBoardTheme={applyBoardTheme}

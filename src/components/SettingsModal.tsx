@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react';
-import { RefreshCw, X } from 'lucide-react';
+import { CheckCircle2, Download, RefreshCw, RotateCcw, X } from 'lucide-react';
+import type { UpdateCheckResult, UpdateProgressEvent } from '../lib/ipc';
+import {
+  checkForUpdate,
+  installCachedAndroidApk,
+  installUpdate,
+  restartApp,
+} from '../lib/updater';
+import { formatBytes } from '../lib/updaterHelpers';
 
 export type BoardTheme = 'classic' | 'wood' | 'slate' | 'sand' | 'olive';
 export type ColorMode = 'light' | 'dark';
@@ -12,6 +20,9 @@ interface SettingsModalProps {
   colorMode: ColorMode;
   soundEnabled: boolean;
   dbPath: string;
+  appVersion: string;
+  initialUpdate: UpdateCheckResult | null;
+  onUpdateFound: (update: UpdateCheckResult | null) => void;
   onClose: () => void;
   onPreviewColorMode: (mode: ColorMode) => void;
   onPreviewBoardTheme: (theme: BoardTheme) => void;
@@ -41,6 +52,9 @@ export function SettingsModal({
   colorMode,
   soundEnabled,
   dbPath,
+  appVersion,
+  initialUpdate,
+  onUpdateFound,
   onClose,
   onPreviewColorMode,
   onPreviewBoardTheme,
@@ -53,6 +67,94 @@ export function SettingsModal({
   const [modeVal, setModeVal] = useState<ColorMode>(colorMode);
   const [soundVal, setSoundVal] = useState(soundEnabled);
   const [saving, setSaving] = useState(false);
+
+  // In-app updater state
+  const [updateInfo, setUpdateInfo] = useState<UpdateCheckResult | null>(initialUpdate);
+  const [updatePhase, setUpdatePhase] = useState<
+    'idle' | 'checking' | 'up_to_date' | 'available' | 'downloading' | 'permission' | 'ready_restart' | 'done' | 'error'
+  >(initialUpdate?.has_update ? 'available' : 'idle');
+  const [updateProgress, setUpdateProgress] = useState<UpdateProgressEvent | null>(null);
+  const [updateMessage, setUpdateMessage] = useState<string>(
+    initialUpdate?.has_update
+      ? `Version v${initialUpdate.latest_version} is ready to install.`
+      : '',
+  );
+
+  const handleCheckUpdate = async () => {
+    setUpdatePhase('checking');
+    setUpdateMessage('Checking for updates…');
+    setUpdateProgress(null);
+    try {
+      const res = await checkForUpdate();
+      setUpdateInfo(res);
+      if (res.has_update) {
+        onUpdateFound(res);
+        setUpdatePhase('available');
+        const sizeLabel = formatBytes(res.asset_size);
+        setUpdateMessage(
+          sizeLabel
+            ? `Version v${res.latest_version} available (${sizeLabel}).`
+            : `Version v${res.latest_version} is available.`,
+        );
+      } else {
+        onUpdateFound(null);
+        setUpdatePhase('up_to_date');
+        setUpdateMessage(`You are on the latest version (v${res.current_version}).`);
+      }
+    } catch (e) {
+      setUpdatePhase('error');
+      setUpdateMessage(e instanceof Error ? e.message : 'Could not check for updates.');
+    }
+  };
+
+  const handleInstallUpdate = async () => {
+    if (!updateInfo) return;
+    setUpdatePhase('downloading');
+    setUpdateMessage('Starting download…');
+    try {
+      const res = await installUpdate(updateInfo, (ev) => {
+        setUpdateProgress(ev);
+        setUpdateMessage(ev.message);
+      });
+      if (res.status === 'permission_required') {
+        setUpdatePhase('permission');
+        setUpdateMessage(res.message);
+      } else if (res.status === 'ready_restart') {
+        setUpdatePhase('ready_restart');
+        setUpdateMessage(res.message);
+      } else {
+        setUpdatePhase('done');
+        setUpdateMessage(res.message);
+      }
+    } catch (e) {
+      setUpdatePhase('error');
+      setUpdateMessage(e instanceof Error ? e.message : 'Update failed.');
+    }
+  };
+
+  const handleInstallCached = async () => {
+    try {
+      const res = await installCachedAndroidApk();
+      if (res.status === 'permission_required') {
+        setUpdatePhase('permission');
+      } else {
+        setUpdatePhase('done');
+      }
+      setUpdateMessage(res.message);
+    } catch (e) {
+      setUpdatePhase('error');
+      setUpdateMessage(e instanceof Error ? e.message : 'Could not open installer.');
+    }
+  };
+
+  const handleRestart = async () => {
+    try {
+      await restartApp();
+    } catch (e) {
+      setUpdatePhase('error');
+      setUpdateMessage(e instanceof Error ? e.message : 'Could not restart app.');
+    }
+  };
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -215,6 +317,70 @@ export function SettingsModal({
             placeholder="Auto-detect or built-in engine"
           />
         </label>
+
+        <div className="setting-group">
+          <div className="setting-row">
+            <div>
+              <div className="setting-row__title">App Updates</div>
+              <div className="setting-row__desc mono">
+                Installed: v{appVersion || '—'}
+              </div>
+            </div>
+            {updatePhase === 'available' || (updatePhase === 'error' && updateInfo?.has_update) ? (
+              <button
+                type="button"
+                className="btn btn--primary btn--sm"
+                onClick={handleInstallUpdate}
+              >
+                <Download size={13} /> Update
+              </button>
+            ) : updatePhase === 'permission' ? (
+              <button
+                type="button"
+                className="btn btn--primary btn--sm"
+                onClick={handleInstallCached}
+              >
+                <Download size={13} /> Install Update
+              </button>
+            ) : updatePhase === 'ready_restart' ? (
+              <button
+                type="button"
+                className="btn btn--primary btn--sm"
+                onClick={handleRestart}
+              >
+                <RotateCcw size={13} /> Restart Now
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn btn--sm"
+                disabled={updatePhase === 'checking' || updatePhase === 'downloading'}
+                onClick={handleCheckUpdate}
+              >
+                <RefreshCw size={13} /> {updatePhase === 'checking' ? 'Checking…' : 'Check'}
+              </button>
+            )}
+          </div>
+
+          {(updateMessage || updatePhase === 'downloading') && (
+            <div className="update-status">
+              <div className="update-status__row">
+                {updatePhase === 'up_to_date' && <CheckCircle2 size={13} className="update-ok" />}
+                <span className={updatePhase === 'error' ? 'update-err' : 'muted'}>
+                  {updateMessage}
+                </span>
+              </div>
+              {updatePhase === 'downloading' && (
+                <div className="progress-track update-progress">
+                  <div
+                    className="progress-fill"
+                    style={{ width: `${Math.max(4, updateProgress?.percent ?? 12)}%` }}
+                  />
+                </div>
+              )}
+            </div>
+          )}
+        </div>
 
         <div className="field">
           <span className="field__label">Local SQLite database</span>

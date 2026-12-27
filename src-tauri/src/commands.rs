@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
-use tauri::State;
+use tauri::{AppHandle, Emitter, State};
 
 use crate::book::{BookContinuation, OpeningBook, OpeningInfo};
 use crate::chess_core::{parse_pgn_studies, GameSession, PgnStudy, PositionSnapshot};
@@ -11,6 +11,9 @@ use crate::ollama::{ask_ollama, check_status, OllamaStatus};
 use crate::puzzles::{Puzzle, PuzzleBank};
 use crate::store::{
     GameStore, ImportSummary, LibraryGame, LibraryPage, LibraryQuery, PuzzleStats, SavedGame,
+};
+use crate::updater::{
+    check_for_update, download_and_install, restart_app, UpdateCheckResult, UpdateInstallResult,
 };
 
 pub struct AppState {
@@ -318,4 +321,42 @@ pub fn ollama_status() -> OllamaStatus {
 #[tauri::command]
 pub fn ollama_ask(model: String, prompt: String) -> Result<String, String> {
     ask_ollama(&model, &prompt)
+}
+
+#[tauri::command]
+pub fn app_version() -> String {
+    crate::updater::CURRENT_VERSION.to_string()
+}
+
+#[tauri::command]
+pub async fn update_check() -> Result<UpdateCheckResult, String> {
+    tauri::async_runtime::spawn_blocking(check_for_update)
+        .await
+        .map_err(|e| format!("Update check task failed: {e}"))?
+}
+
+#[tauri::command]
+pub async fn update_install(
+    app: AppHandle,
+    asset_url: String,
+    asset_name: String,
+    sha256_url: Option<String>,
+) -> Result<UpdateInstallResult, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        download_and_install(
+            &asset_url,
+            &asset_name,
+            sha256_url.as_deref(),
+            |ev| {
+                let _ = app.emit("updater://progress", ev);
+            },
+        )
+    })
+    .await
+    .map_err(|e| format!("Update install task failed: {e}"))?
+}
+
+#[tauri::command]
+pub fn update_restart(app: AppHandle) -> Result<(), String> {
+    restart_app(&app)
 }

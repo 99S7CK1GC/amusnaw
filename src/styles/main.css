@@ -2650,6 +2650,50 @@ button:focus-visible,
   border-top: 1px solid var(--border);
 }
 
+/* ── In-App Updater ──────────────────────────────────────────────────────── */
+.has-update-anchor {
+  position: relative;
+}
+
+.update-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg-elev);
+}
+
+.update-status {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 12px 10px;
+  font-size: 12px;
+}
+
+.update-status__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.35;
+}
+
+.update-ok {
+  color: var(--best);
+  flex-shrink: 0;
+}
+
+.update-err {
+  color: var(--blunder);
+}
+
+.update-progress {
+  height: 6px;
+}
+
 /* ── Reduced Motion ──────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .piece-glide,

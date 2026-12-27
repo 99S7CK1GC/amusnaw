@@ -7,6 +7,7 @@ mod guides;
 mod ollama;
 mod puzzles;
 mod store;
+mod updater;
 
 use std::sync::{Arc, Mutex};
 use tauri::{Emitter, Manager, RunEvent};
@@ -92,6 +93,10 @@ pub fn run() {
             commands::settings_set,
             commands::ollama_status,
             commands::ollama_ask,
+            commands::app_version,
+            commands::update_check,
+            commands::update_install,
+            commands::update_restart,
         ])
         .build(tauri::generate_context!())
         .expect("error building Amusnaw");

@@ -247,6 +247,33 @@ export interface OllamaStatus {
   models: string[];
 }
 
+export interface UpdateCheckResult {
+  current_version: string;
+  latest_version: string;
+  has_update: boolean;
+  asset_name: string | null;
+  asset_url: string | null;
+  asset_size: number | null;
+  sha256_url: string | null;
+  release_url: string;
+  notes: string;
+  install_kind: string;
+}
+
+export interface UpdateProgressEvent {
+  stage: string;
+  downloaded: number;
+  total: number | null;
+  percent: number | null;
+  message: string;
+}
+
+export interface UpdateInstallResult {
+  status: string;
+  message: string;
+  saved_path: string | null;
+}
+
 export interface AppBootstrap {
   position: PositionSnapshot;
   opening: OpeningInfo | null;
@@ -319,6 +346,13 @@ export const api = {
   setSetting: (key: string, value: string) => invoke<void>('settings_set', { key, value }),
   ollamaStatus: () => invoke<OllamaStatus>('ollama_status'),
   ollamaAsk: (model: string, prompt: string) => invoke<string>('ollama_ask', { model, prompt }),
+  appVersion: () => invoke<string>('app_version'),
+  updateCheck: () => invoke<UpdateCheckResult>('update_check'),
+  updateInstall: (assetUrl: string, assetName: string, sha256Url: string | null) =>
+    invoke<UpdateInstallResult>('update_install', { assetUrl, assetName, sha256Url }),
+  updateRestart: () => invoke<void>('update_restart'),
+  onUpdateProgress: (cb: (ev: UpdateProgressEvent) => void): Promise<UnlistenFn> =>
+    listen<UpdateProgressEvent>('updater://progress', (e) => cb(e.payload)),
   onEngineInfo: (cb: (ev: EngineInfoEvent) => void): Promise<UnlistenFn> =>
     listen<EngineInfoEvent>('engine://info', (e) => cb(e.payload)),
   onEngineBestMove: (cb: (ev: EngineBestMoveEvent) => void): Promise<UnlistenFn> =>
