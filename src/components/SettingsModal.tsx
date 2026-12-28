@@ -200,196 +200,211 @@ export function SettingsModal({
       }}
     >
       <div className="modal" role="dialog" aria-modal="true" aria-label="Settings">
-        <div className="row-between">
+        <div className="modal__handle" aria-hidden="true" />
+        <div className="modal__header">
           <h2 className="sheet-title">Settings</h2>
           <button className="icon-btn" aria-label="Close settings" onClick={handleCancel}>
             <X size={16} />
           </button>
         </div>
 
-        <div className="setting-group">
-          <div className="setting-row">
-            <div>
-              <div className="setting-row__title">Dark Mode</div>
-              <div className="setting-row__desc">Wameedh Sanctuary Night (off = Daylight)</div>
+        <div className="modal__body">
+          <div className="setting-section">
+            <span className="setting-section__label">Appearance</span>
+            <div className="setting-group">
+              <div className="setting-row">
+                <div>
+                  <div className="setting-row__title">Dark Mode</div>
+                  <div className="setting-row__desc">Wameedh Sanctuary Night (off = Daylight)</div>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={modeVal === 'dark'}
+                  aria-label="Toggle dark mode"
+                  className="toggle-switch"
+                  onClick={() => {
+                    const next: ColorMode = modeVal === 'dark' ? 'light' : 'dark';
+                    setModeVal(next);
+                    onPreviewColorMode(next);
+                  }}
+                />
+              </div>
+
+              <div className="setting-row">
+                <div>
+                  <div className="setting-row__title">Sound Effects</div>
+                  <div className="setting-row__desc">Piece slides, captures, castling & checks</div>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={soundVal}
+                  aria-label="Toggle sound effects"
+                  className="toggle-switch"
+                  onClick={() => setSoundVal((v) => !v)}
+                />
+              </div>
             </div>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={modeVal === 'dark'}
-              aria-label="Toggle dark mode"
-              className="toggle-switch"
-              onClick={() => {
-                const next: ColorMode = modeVal === 'dark' ? 'light' : 'dark';
-                setModeVal(next);
-                onPreviewColorMode(next);
-              }}
-            />
+
+            <div className="field">
+              <span className="field__label">Board Theme</span>
+              <div className="theme-swatch-grid">
+                {BOARD_THEMES.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    className={`theme-swatch ${themeVal === t.id ? 'is-active' : ''}`}
+                    aria-pressed={themeVal === t.id}
+                    onClick={() => {
+                      setThemeVal(t.id);
+                      onPreviewBoardTheme(t.id);
+                    }}
+                  >
+                    <span className="mini-board" aria-hidden="true">
+                      {Array.from({ length: 16 }, (_, idx) => {
+                        const row = Math.floor(idx / 4);
+                        const col = idx % 4;
+                        return (
+                          <span
+                            key={idx}
+                            style={{ background: (row + col) % 2 === 0 ? t.light : t.dark }}
+                          />
+                        );
+                      })}
+                    </span>
+                    <span className="theme-swatch__label">{t.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <div className="setting-row">
-            <div>
-              <div className="setting-row__title">Sound Effects</div>
-              <div className="setting-row__desc">Piece slides, captures, castling & checks</div>
-            </div>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={soundVal}
-              aria-label="Toggle sound effects"
-              className="toggle-switch"
-              onClick={() => setSoundVal((v) => !v)}
-            />
-          </div>
-        </div>
+          <div className="setting-section">
+            <span className="setting-section__label">Engine</span>
+            <div className="setting-group">
+              <div className="setting-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
+                <div className="row-between">
+                  <span className="setting-row__title">Engine Threads</span>
+                  <span className="mono muted">{threadsVal}</span>
+                </div>
+                <input
+                  className="range"
+                  type="range"
+                  min={1}
+                  max={6}
+                  value={threadsVal}
+                  onChange={(e) => setThreadsVal(Number(e.target.value))}
+                />
+              </div>
 
-        <div className="field">
-          <span className="field__label">Board Theme</span>
-          <div className="theme-swatch-grid">
-            {BOARD_THEMES.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                className={`theme-swatch ${themeVal === t.id ? 'is-active' : ''}`}
-                aria-pressed={themeVal === t.id}
-                onClick={() => {
-                  setThemeVal(t.id);
-                  onPreviewBoardTheme(t.id);
-                }}
-              >
-                <span className="mini-board" aria-hidden="true">
-                  {Array.from({ length: 16 }, (_, idx) => {
-                    const row = Math.floor(idx / 4);
-                    const col = idx % 4;
-                    return (
-                      <span
-                        key={idx}
-                        style={{ background: (row + col) % 2 === 0 ? t.light : t.dark }}
+              <div className="setting-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
+                <div className="row-between">
+                  <span className="setting-row__title">Hash Memory</span>
+                  <span className="mono muted">{hashVal} MB</span>
+                </div>
+                <input
+                  className="range"
+                  type="range"
+                  min={16}
+                  max={512}
+                  step={16}
+                  value={hashVal}
+                  onChange={(e) => setHashVal(Number(e.target.value))}
+                />
+              </div>
+            </div>
+
+            <label className="field">
+              <span className="field__label">Stockfish binary path (blank = auto / built-in)</span>
+              <input
+                className="input mono"
+                value={pathVal}
+                onChange={(e) => setPathVal(e.target.value)}
+                placeholder="Auto-detect or built-in engine"
+              />
+            </label>
+          </div>
+
+          <div className="setting-section">
+            <span className="setting-section__label">App Updates</span>
+            <div className="setting-group">
+              <div className="setting-row">
+                <div>
+                  <div className="setting-row__title">Amusnaw</div>
+                  <div className="setting-row__desc mono">
+                    Installed: v{appVersion || '—'}
+                  </div>
+                </div>
+                {updatePhase === 'available' || (updatePhase === 'error' && updateInfo?.has_update) ? (
+                  <button
+                    type="button"
+                    className="btn btn--primary btn--sm"
+                    onClick={handleInstallUpdate}
+                  >
+                    <Download size={13} /> Update
+                  </button>
+                ) : updatePhase === 'permission' ? (
+                  <button
+                    type="button"
+                    className="btn btn--primary btn--sm"
+                    onClick={handleInstallCached}
+                  >
+                    <Download size={13} /> Install Update
+                  </button>
+                ) : updatePhase === 'ready_restart' ? (
+                  <button
+                    type="button"
+                    className="btn btn--primary btn--sm"
+                    onClick={handleRestart}
+                  >
+                    <RotateCcw size={13} /> Restart Now
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="btn btn--sm"
+                    disabled={updatePhase === 'checking' || updatePhase === 'downloading'}
+                    onClick={handleCheckUpdate}
+                  >
+                    <RefreshCw size={13} /> {updatePhase === 'checking' ? 'Checking…' : 'Check'}
+                  </button>
+                )}
+              </div>
+
+              {(updateMessage || updatePhase === 'downloading') && (
+                <div className="update-status">
+                  <div className="update-status__row">
+                    {updatePhase === 'up_to_date' && <CheckCircle2 size={13} className="update-ok" />}
+                    <span className={updatePhase === 'error' ? 'update-err' : 'muted'}>
+                      {updateMessage}
+                    </span>
+                  </div>
+                  {updatePhase === 'downloading' && (
+                    <div className="progress-track update-progress">
+                      <div
+                        className="progress-fill"
+                        style={{ width: `${Math.max(4, updateProgress?.percent ?? 12)}%` }}
                       />
-                    );
-                  })}
-                </span>
-                <span className="theme-swatch__label">{t.label}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="setting-group">
-          <div className="setting-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
-            <div className="row-between">
-              <span className="setting-row__title">Engine Threads</span>
-              <span className="mono muted">{threadsVal}</span>
-            </div>
-            <input
-              className="range"
-              type="range"
-              min={1}
-              max={6}
-              value={threadsVal}
-              onChange={(e) => setThreadsVal(Number(e.target.value))}
-            />
-          </div>
-
-          <div className="setting-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
-            <div className="row-between">
-              <span className="setting-row__title">Hash Memory</span>
-              <span className="mono muted">{hashVal} MB</span>
-            </div>
-            <input
-              className="range"
-              type="range"
-              min={16}
-              max={512}
-              step={16}
-              value={hashVal}
-              onChange={(e) => setHashVal(Number(e.target.value))}
-            />
-          </div>
-        </div>
-
-        <label className="field">
-          <span className="field__label">Stockfish binary path (blank = auto / built-in)</span>
-          <input
-            className="input mono"
-            value={pathVal}
-            onChange={(e) => setPathVal(e.target.value)}
-            placeholder="Auto-detect or built-in engine"
-          />
-        </label>
-
-        <div className="setting-group">
-          <div className="setting-row">
-            <div>
-              <div className="setting-row__title">App Updates</div>
-              <div className="setting-row__desc mono">
-                Installed: v{appVersion || '—'}
-              </div>
-            </div>
-            {updatePhase === 'available' || (updatePhase === 'error' && updateInfo?.has_update) ? (
-              <button
-                type="button"
-                className="btn btn--primary btn--sm"
-                onClick={handleInstallUpdate}
-              >
-                <Download size={13} /> Update
-              </button>
-            ) : updatePhase === 'permission' ? (
-              <button
-                type="button"
-                className="btn btn--primary btn--sm"
-                onClick={handleInstallCached}
-              >
-                <Download size={13} /> Install Update
-              </button>
-            ) : updatePhase === 'ready_restart' ? (
-              <button
-                type="button"
-                className="btn btn--primary btn--sm"
-                onClick={handleRestart}
-              >
-                <RotateCcw size={13} /> Restart Now
-              </button>
-            ) : (
-              <button
-                type="button"
-                className="btn btn--sm"
-                disabled={updatePhase === 'checking' || updatePhase === 'downloading'}
-                onClick={handleCheckUpdate}
-              >
-                <RefreshCw size={13} /> {updatePhase === 'checking' ? 'Checking…' : 'Check'}
-              </button>
-            )}
-          </div>
-
-          {(updateMessage || updatePhase === 'downloading') && (
-            <div className="update-status">
-              <div className="update-status__row">
-                {updatePhase === 'up_to_date' && <CheckCircle2 size={13} className="update-ok" />}
-                <span className={updatePhase === 'error' ? 'update-err' : 'muted'}>
-                  {updateMessage}
-                </span>
-              </div>
-              {updatePhase === 'downloading' && (
-                <div className="progress-track update-progress">
-                  <div
-                    className="progress-fill"
-                    style={{ width: `${Math.max(4, updateProgress?.percent ?? 12)}%` }}
-                  />
+                    </div>
+                  )}
                 </div>
               )}
             </div>
-          )}
-        </div>
+          </div>
 
-        <div className="field">
-          <span className="field__label">Local SQLite database</span>
-          <div className="muted mono" style={{ wordBreak: 'break-all', fontSize: 12 }}>
-            {dbPath}
+          <div className="setting-section">
+            <span className="setting-section__label">Storage</span>
+            <div className="field">
+              <span className="field__label">Local SQLite database</span>
+              <div className="muted mono" style={{ wordBreak: 'break-all', fontSize: 12 }}>
+                {dbPath}
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="row" style={{ justifyContent: 'flex-end' }}>
+        <div className="modal__footer">
           <button className="btn" onClick={handleCancel}>
             Cancel
           </button>

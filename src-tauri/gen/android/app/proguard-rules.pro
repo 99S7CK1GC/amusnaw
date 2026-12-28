@@ -14,6 +14,9 @@
 -keepclassmembers class app.amusnaw.coach.AppUpdaterBridge {
    @android.webkit.JavascriptInterface <methods>;
 }
+-keepclassmembers class app.amusnaw.coach.MainActivity$SystemUiBridge {
+   @android.webkit.JavascriptInterface <methods>;
+}
 
 # Uncomment this to preserve the line number information for
 # debugging stack traces.

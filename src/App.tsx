@@ -220,6 +220,8 @@ export default function App() {
     document.documentElement.setAttribute('data-color-mode', mode);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', mode === 'dark' ? '#0d141f' : '#f8fbff');
+    const sysUi = (window as unknown as { AmusnawSystemUi?: { setTheme?: (m: string) => void } }).AmusnawSystemUi;
+    sysUi?.setTheme?.(mode);
   }, []);
 
   const applyBoardTheme = useCallback((theme: BoardTheme) => {
@@ -1494,42 +1496,45 @@ export default function App() {
           }}
         >
           <div className="modal" role="dialog" aria-modal="true" aria-label="Analysis and moves">
-            <div className="row-between">
+            <div className="modal__handle" aria-hidden="true" />
+            <div className="modal__header">
               <h2 className="sheet-title">Analysis</h2>
               <button className="icon-btn" aria-label="Close analysis" onClick={() => setCoachSheetOpen(false)}>
                 <X size={16} />
               </button>
             </div>
-            <CoachPanel
-              embedded
-              opening={opening}
-              continuations={continuations}
-              explanation={explanation}
-              analysisByPly={analysisByPly}
-              evalByPly={evalByPly}
-              blunderPrompt={null}
-              lines={lines}
-              evalHistory={evalHistory}
-              history={pos.history}
-              ply={pos.ply}
-              onNavigatePly={(p) => {
-                handleNavigatePly(p);
-                setCoachSheetOpen(false);
-              }}
-              onHint={() => {
-                handleHint();
-                setCoachSheetOpen(false);
-              }}
-              onPlayContinuation={(san) => {
-                handlePlayContinuation(san);
-                setCoachSheetOpen(false);
-              }}
-              showAnnotations={showAnnotations}
-              onToggleAnnotations={() => setShowAnnotations((v) => !v)}
-              onOpenReview={handleOpenCurrentInReview}
-              ollamaStatus={ollamaStatus}
-              onAskOllama={api.ollamaAsk}
-            />
+            <div className="modal__body">
+              <CoachPanel
+                embedded
+                opening={opening}
+                continuations={continuations}
+                explanation={explanation}
+                analysisByPly={analysisByPly}
+                evalByPly={evalByPly}
+                blunderPrompt={null}
+                lines={lines}
+                evalHistory={evalHistory}
+                history={pos.history}
+                ply={pos.ply}
+                onNavigatePly={(p) => {
+                  handleNavigatePly(p);
+                  setCoachSheetOpen(false);
+                }}
+                onHint={() => {
+                  handleHint();
+                  setCoachSheetOpen(false);
+                }}
+                onPlayContinuation={(san) => {
+                  handlePlayContinuation(san);
+                  setCoachSheetOpen(false);
+                }}
+                showAnnotations={showAnnotations}
+                onToggleAnnotations={() => setShowAnnotations((v) => !v)}
+                onOpenReview={handleOpenCurrentInReview}
+                ollamaStatus={ollamaStatus}
+                onAskOllama={api.ollamaAsk}
+              />
+            </div>
           </div>
         </div>
       )}
@@ -1538,27 +1543,30 @@ export default function App() {
       {isCompact && blunderPrompt && (
         <div className="modal-backdrop" role="presentation">
           <div className="modal" role="alertdialog" aria-modal="true" aria-label="Blunder detected">
-            <div className="blunder-prompt" style={{ border: 0, padding: 0, background: 'transparent' }}>
-              <div className="blunder-prompt__head" style={{ fontSize: 16 }}>
-                <span className="coach-card__sym blunder-prompt__sym">??</span>
-                <span>{blunderPrompt.headline}</span>
-              </div>
-              <div className="coach-card__detail" style={{ fontSize: 13.5, color: 'var(--ink)' }}>
-                {blunderPrompt.reason}
-              </div>
-              {blunderPrompt.refutationSan.length > 0 && (
-                <div className="blunder-prompt__line mono">
-                  Threat: {blunderPrompt.refutationSan.join(' ')}
+            <div className="modal__handle" aria-hidden="true" />
+            <div className="modal__body">
+              <div className="blunder-prompt" style={{ border: 0, padding: 0, background: 'transparent' }}>
+                <div className="blunder-prompt__head" style={{ fontSize: 16 }}>
+                  <span className="coach-card__sym blunder-prompt__sym">??</span>
+                  <span>{blunderPrompt.headline}</span>
                 </div>
-              )}
-              <div className="blunder-prompt__actions" style={{ marginTop: 6 }}>
-                <button className="btn btn--primary" style={{ flex: 1 }} onClick={handleTakeBackBlunder}>
-                  <RotateCcw size={14} /> Take Back
-                </button>
-                <button className="btn" style={{ flex: 1 }} onClick={handleContinueBlunder}>
-                  Continue
-                </button>
+                <div className="coach-card__detail" style={{ fontSize: 13.5, color: 'var(--ink)' }}>
+                  {blunderPrompt.reason}
+                </div>
+                {blunderPrompt.refutationSan.length > 0 && (
+                  <div className="blunder-prompt__line mono">
+                    Threat: {blunderPrompt.refutationSan.join(' ')}
+                  </div>
+                )}
               </div>
+            </div>
+            <div className="modal__footer">
+              <button className="btn" onClick={handleContinueBlunder}>
+                Continue
+              </button>
+              <button className="btn btn--primary" onClick={handleTakeBackBlunder}>
+                <RotateCcw size={14} /> Take Back
+              </button>
             </div>
           </div>
         </div>

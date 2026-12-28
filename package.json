@@ -1,6 +1,6 @@
 {
   "name": "amusnaw",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": true,
   "type": "module",
   "description": "Amusnaw — Local-first native Rust + Tauri v2 chess coach powered by Stockfish 19",
