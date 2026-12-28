@@ -97,10 +97,17 @@ jobs:
           TAG: ${{ needs.resolve-tag.outputs.tag }}
         run: |
           mkdir -p release-assets
-          DEB_FILE="$(find src-tauri/target/release/bundle/deb -name '*.deb' | head -n 1)"
-          APPIMAGE_FILE="$(find src-tauri/target/release/bundle/appimage -name '*.AppImage' | head -n 1)"
+          DEB_FILE="$(find src-tauri/target/release/bundle/deb -maxdepth 1 -name '*.deb' | head -n 1)"
+          APPIMAGE_FILE="$(find src-tauri/target/release/bundle/appimage -maxdepth 1 -name 'Amusnaw_*.AppImage' | head -n 1)"
           test -n "$DEB_FILE"
           test -n "$APPIMAGE_FILE"
+          APPIMAGE_SIZE="$(stat -c%s "$APPIMAGE_FILE")"
+          echo "Picked AppImage: $APPIMAGE_FILE ($APPIMAGE_SIZE bytes)"
+          if [ "$APPIMAGE_SIZE" -lt 83886080 ]; then
+            echo "ERROR: AppImage is unexpectedly small ($APPIMAGE_SIZE bytes)"
+            ls -la src-tauri/target/release/bundle/appimage/
+            exit 1
+          fi
           echo "Inspecting .deb contents for bundled sidecar..."
           dpkg -c "$DEB_FILE" | grep 'amusnaw-stockfish'
           if dpkg -c "$DEB_FILE" | grep -qE '/usr/bin/stockfish$'; then
